@@ -59,17 +59,22 @@
   por punto (`datos/ubicaciones.ts`, sin atomicidad); el orden, por zona con la función `reordenar_puntos`
   (`datos/reordenar.ts`, atómica por zona, conserva los valores de `orden`). El gestor no crea ni borra puntos.
   La migración `20261123000001_reordenar_puntos.sql` está aplicada en `la-merced-dev` (no en otros proyectos); su guía
-  de aplicación y reversión es `docs/ia/MIGRACION-S4B3-4-REORDENAR-PUNTOS.md`. `tipos-db.ts` aún no conoce la
-  función (`db:types` pendiente de aprobación).
+  de aplicación y reversión es `docs/ia/MIGRACION-S4B3-4-REORDENAR-PUNTOS.md`. `tipos-db.ts` ya la incluye
+  (regenerado el 29 nov 2026).
 - **Gestor: audios, publicación y carga de las fichas** (Sprint 4, rama `feat/gestor-audios-publicacion`):
   fichas en es, en y **cak** con estado por idioma y transcripción por idioma; narración por idioma con
   progreso, errores del servidor y sin borrar audios compartidos; filtro «Con fichas en revisión»;
   `/gestor/faltantes` (CSV y Markdown); `/gestor/publicar` (solo admin) con la función `api/publicar.ts`,
   el paso de build `scripts/incluir-instantanea.mjs` y el respaldo `src/datos/respaldo.ts` en la app;
-  importación `npm run importar` (`docs/ia/IMPORTACION-FICHAS.md`). La migración
-  `20261125000001_audios_procedencia_publicaciones.sql` **no está aplicada** y falta `VERCEL_DEPLOY_HOOK_URL`
-  en Vercel: hasta entonces «Publicar» y la importación no funcionan contra la base (ver
+  importación `npm run importar` (`docs/ia/IMPORTACION-FICHAS.md`). Las migraciones
+  `20261123000001_reordenar_puntos.sql` y `20261125000001_audios_procedencia_publicaciones.sql` se aplicaron
+  en `la-merced-dev` el 29 nov 2026 (con el OK de Martin) y se regeneró `tipos-db.ts`. Falta
+  `VERCEL_DEPLOY_HOOK_URL` en Vercel: hasta entonces «Publicar» no despliega (ver
   `docs/ia/MIGRACION-S4-AUDIOS-PUBLICACION.md`). No se recibió material de la URL: 0 fichas importadas.
+- Gestor, «Personas» (`/gestor/personas`, solo admin; rama `feat/gestor-usuarios`): crear cuentas con
+  contraseña temporal (sin correo: el correo de Supabase solo llega al equipo de Supabase), cambiar o quitar
+  el rol y dar una contraseña temporal nueva. Al entrar con una temporal, el gestor pide elegir otra. Función
+  `api/usuarios.ts`; falta `SUPABASE_SERVICE_ROLE_KEY` en Vercel (ver README, Despliegue).
 - Gestor de fichas (`/gestor`, Sprint 3 · bloque 3): inicio de sesión con roles, lista
   de puntos por zona, ficha por idioma (es y en), estados borrador / revisión / aprobado según el rol, foto del
   detalle y fotos históricas con créditos, fuentes con nivel de confianza. Acceso desde la bienvenida.

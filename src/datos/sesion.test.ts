@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 // Cliente simulado: auth y la consulta a perfiles responden con lo que cada prueba define.
 let sesionGuardada: { user: { id: string; email: string } } | null
 let respuestaLogin: {
-  data: { user: { id: string; email: string } | null }
+  data: {
+    user: { id: string; email: string; user_metadata?: Record<string, unknown> } | null
+  }
   error: { status: number; message: string } | null
 }
 let perfil: { data: unknown; error: { message: string } | null }
@@ -57,6 +59,7 @@ describe('sesión del gestor', () => {
       correo: 'editor@prueba.test',
       nombre: 'Prueba editor',
       rol: 'editor',
+      debeCambiarClave: false,
     })
     expect(consultas).toContainEqual({ metodo: 'from', args: ['perfiles'] })
     expect(consultas).toContainEqual({ metodo: 'eq', args: ['id', 'u1'] })
@@ -76,6 +79,22 @@ describe('sesión del gestor', () => {
     const sesion = await iniciarSesion(' revisor@prueba.test ', 'clave')
     expect(sesion.rol).toBe('revisor')
     expect(sesion.correo).toBe('revisor@prueba.test')
+  })
+
+  it('marca la sesión de quien entra con una contraseña temporal', async () => {
+    respuestaLogin = {
+      data: {
+        user: {
+          id: 'u4',
+          email: 'nueva@prueba.test',
+          user_metadata: { debe_cambiar_clave: true },
+        },
+      },
+      error: null,
+    }
+    perfil = { data: { nombre: 'Nueva', rol: 'editor' }, error: null }
+
+    expect((await iniciarSesion('nueva@prueba.test', 'k7Qm-x2Rt-9bWn')).debeCambiarClave).toBe(true)
   })
 
   it('distingue credenciales incorrectas de un problema de conexión', async () => {

@@ -12,7 +12,8 @@ export type EstadoPaso = 'completo' | 'pendiente' | 'opcional'
 
 /** Lo que se sabe de las fotos y las fuentes (null mientras cargan). */
 export type ResumenMedios = {
-  fotos: { detalle: boolean; historicas: number } | null
+  /** `altDetalle`: idiomas en que la foto del detalle tiene texto alternativo. */
+  fotos: { detalle: boolean; historicas: number; altDetalle: readonly string[] } | null
   fuentes: number | null
 }
 
@@ -141,6 +142,7 @@ export type RequisitoIdioma = {
     | 'datoSanti'
     | 'narracion'
     | 'transcripcion'
+    | 'altFoto'
     | 'fotoDetalle'
     | 'fotosHistoricas'
     | 'fuentes'
@@ -172,6 +174,8 @@ export function requisitosDeIdioma(
     req('datoSanti', 'textos', false, lleno(ficha?.dato_santi)),
     req('narracion', 'narracion', false, Boolean(ficha?.audio)),
     req('transcripcion', 'narracion', false, lleno(ficha?.transcripcion)),
+    // Por idioma: el texto alternativo de la foto del detalle (sin él, la app usa el de español).
+    req('altFoto', 'fotos', idioma === 'es', medios.fotos?.altDetalle.includes(idioma) ?? false),
     req('fotoDetalle', 'fotos', true, medios.fotos?.detalle ?? false, true),
     req('fotosHistoricas', 'fotos', false, (medios.fotos?.historicas ?? 0) > 0, true),
     req('fuentes', 'fuentes', true, (medios.fuentes ?? 0) > 0, true),

@@ -23,28 +23,39 @@ function barra(ruta: string) {
 
 /** El gestor completo para un rol en una dirección, con el mismo árbol de rutas que la app (/gestor/*). */
 function gestor(rol: Rol, ruta: string) {
-  const router = createMemoryRouter([{ path: '/gestor/*', element: <RutasGestor rol={rol} /> }], {
-    initialEntries: [ruta],
-  })
+  const router = createMemoryRouter(
+    [{ path: '/gestor/*', element: <RutasGestor rol={rol} usuarioId="u-prueba" /> }],
+    {
+      initialEntries: [ruta],
+    },
+  )
   return renderToStaticMarkup(<RouterProvider router={router} />)
 }
 
 describe('inicio del gestor', () => {
-  it('el admin ve las cinco tareas', () => {
+  it('el admin ve las cinco tareas y las cuentas', () => {
     const html = gestor('admin', '/gestor')
     expect(html).toContain(inicio.titulo)
-    for (const tarea of ['fichas', 'ubicacion', 'faltantes', 'textos', 'publicar'] as const) {
+    for (const tarea of [
+      'fichas',
+      'ubicacion',
+      'faltantes',
+      'textos',
+      'personas',
+      'publicar',
+    ] as const) {
       expect(html).toContain(inicio[tarea].titulo)
     }
   })
 
-  it.each(['editor', 'revisor'] as const)('%s no ve Textos ni Publicar', (rol) => {
+  it.each(['editor', 'revisor'] as const)('%s no ve Textos, Personas ni Publicar', (rol) => {
     const html = gestor(rol, '/gestor')
     expect(html).toContain(inicio.fichas.titulo)
     expect(html).toContain(inicio.ubicacion.titulo)
     expect(html).toContain(inicio.faltantes.titulo)
     expect(html).not.toContain(inicio.textos.titulo)
     expect(html).not.toContain(inicio.publicar.titulo)
+    expect(html).not.toContain(inicio.personas.titulo)
   })
 })
 
@@ -86,6 +97,21 @@ describe('rutas del gestor por rol', () => {
       expect(html).toContain(es.textos.sinPermisoTitulo)
       expect(html).not.toContain(es.comun.cargando)
       expect(html).not.toContain('<iframe')
+    },
+  )
+
+  it('/gestor/personas monta las cuentas para el admin', () => {
+    const html = gestor('admin', '/gestor/personas')
+    expect(html).toContain(es.personas.nueva)
+    expect(html).not.toContain(es.personas.sinPermisoTitulo)
+  })
+
+  it.each(['editor', 'revisor'] as const)(
+    '%s que entra directo a /gestor/personas recibe acceso denegado',
+    (rol) => {
+      const html = gestor(rol, '/gestor/personas')
+      expect(html).toContain(es.personas.sinPermisoTitulo)
+      expect(html).not.toContain(es.personas.nueva)
     },
   )
 

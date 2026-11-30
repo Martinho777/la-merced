@@ -1,5 +1,6 @@
 // Sesión del gestor: inicio y cierre de sesión con Supabase Auth y el rol del usuario (tabla perfiles).
-// El registro público está desactivado: las cuentas se crean por invitación y un admin asigna el rol.
+// El registro público está desactivado: un admin crea las cuentas desde «Personas» (con una contraseña
+// temporal) o desde el panel de Supabase, y asigna el rol.
 
 import { supabase } from '@/lib/supabase'
 import type { Enums } from '@/lib/tipos-db'
@@ -12,6 +13,8 @@ export type SesionGestor = {
   nombre: string | null
   /** Null mientras un admin no le asigne un rol: entra, pero no puede trabajar. */
   rol: Rol | null
+  /** Entró con la contraseña temporal que le dio un admin: el gestor le pide cambiarla primero. */
+  debeCambiarClave: boolean
 }
 
 export type MotivoErrorSesion = 'credenciales' | 'conexion'
@@ -27,7 +30,10 @@ export class ErrorInicioSesion extends Error {
   }
 }
 
-async function sesionDe(usuarioId: string, correo: string): Promise<SesionGestor> {
+type UsuarioAuth = { id: string; email?: string; user_metadata?: Record<string, unknown> }
+
+async function sesionDe(usuario: UsuarioAuth, correo: string): Promise<SesionGestor> {
+  const usuarioId = usuario.id
   const { data, error } = await supabase
     .from('perfiles')
     .select('nombre, rol')
@@ -36,7 +42,13 @@ async function sesionDe(usuarioId: string, correo: string): Promise<SesionGestor
 
   if (error) throw new Error(`No se pudo leer el perfil del usuario: ${error.message}`)
 
-  return { usuarioId, correo, nombre: data?.nombre ?? null, rol: data?.rol ?? null }
+  return {
+    usuarioId,
+    correo,
+    nombre: data?.nombre ?? null,
+    rol: data?.rol ?? null,
+    debeCambiarClave: usuario.user_metadata?.debe_cambiar_clave === true,
+  }
 }
 
 /** La sesión guardada en este navegador, o null si nadie ha iniciado sesión. */
@@ -46,7 +58,7 @@ export async function obtenerSesion(): Promise<SesionGestor | null> {
 
   const usuario = data.session?.user
   if (!usuario) return null
-  return sesionDe(usuario.id, usuario.email ?? '')
+  return sesionDe(usuario, usuario.email ?? '')
 }
 
 export async function iniciarSesion(correo: string, contrasena: string): Promise<SesionGestor> {
@@ -61,7 +73,7 @@ export async function iniciarSesion(correo: string, contrasena: string): Promise
     throw new ErrorInicioSesion(motivo, `No se pudo iniciar sesión: ${error.message}`)
   }
 
-  return sesionDe(data.user.id, data.user.email ?? correo.trim())
+  return sesionDe(data.user, data.user.email ?? correo.trim())
 }
 
 export async function cerrarSesion(): Promise<void> {

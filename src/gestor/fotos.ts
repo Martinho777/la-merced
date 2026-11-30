@@ -3,6 +3,7 @@ import type { DatosFoto, FotoGestor } from '@/datos/fotos'
 export const datosVacios: DatosFoto = {
   textoAlternativoEs: '',
   textoAlternativoEn: '',
+  textoAlternativoCak: '',
   credito: '',
   fechaOriginal: '',
   derechos: '',

@@ -99,7 +99,6 @@
     "publicar": "Estado de la ficha",
     "nombrePunto": "Punto {{numero}} · {{nombre}}",
     "pestana": "{{idioma}} · {{estado}}",
-    "revisionKaqchikel": "Kaqchikel: escribe solo lo que entregó la URL. Ninguna ficha en kaqchikel se aprueba sin la revisión de una persona competente en el idioma.",
     "audioSinTranscripcion": "Esta narración todavía no tiene transcripción.",
     "transcripcionSinAudio": "Hay transcripción, pero esta ficha todavía no tiene narración.",
     "transcripcion": {
@@ -130,9 +129,8 @@
     "preparando": "Preparando la imagen…",
     "vistaPrevia": "Vista previa de la imagen elegida",
     "campos": {
-      "altEs": "Texto alternativo (español)",
-      "altEsAyuda": "Qué se ve en la foto, en una oración. Obligatorio.",
-      "altEn": "Texto alternativo (inglés)",
+      "alt": "Texto alternativo",
+      "altAyuda": "Qué se ve en la foto, en una oración, para quien no puede verla. En español es obligatorio; si falta en inglés o kaqchikel, la app muestra el de español.",
       "credito": "Crédito",
       "creditoAyuda": "Autor o fotógrafo, y archivo o colección de origen.",
       "fecha": "Fecha o época",
@@ -324,7 +322,8 @@
       "transcripcion": "Transcripción",
       "fotoDetalle": "Foto del detalle",
       "fotosHistoricas": "Fotos históricas",
-      "fuentes": "Al menos una fuente"
+      "fuentes": "Al menos una fuente",
+      "altFoto": "Texto alternativo de la foto del detalle"
     },
     "delIdioma": "Ficha en {{idioma}}",
     "comunes": "Para todos los idiomas"
@@ -422,12 +421,16 @@
       "titulo": "Editar los textos de las pantallas",
       "texto": "Títulos y botones de las pantallas de la app, en cada idioma, viendo cómo quedan."
     },
+    "personas": {
+      "titulo": "Personas con acceso",
+      "texto": "Crea cuentas para el equipo y elige qué puede hacer cada persona en el gestor."
+    },
     "publicar": {
       "titulo": "Copia de respaldo",
       "texto": "La app la usa si la base de datos falla. Actualízala cuando termines una tanda de cambios.",
       "pendiente": "Hay cambios desde la última copia"
     },
-    "mantenimiento": "Mantenimiento"
+    "mantenimiento": "Administración"
   },
   "navegacion": {
     "inicio": "Inicio",
@@ -491,6 +494,59 @@
     "nuevosCreados_other": "Se crearon {{count}} puntos nuevos al final de la ruta. Escribe sus fichas en «Escribir los puntos».",
     "nuevosError": "No se pudieron crear los puntos nuevos que quedan: {{mensaje}}",
     "instruccionNuevo": "Punto nuevo: arrástralo para ajustar su lugar y elige si es esencial u opcional. Se crea al final de la ruta cuando presiones «Guardar cambios»."
+  },
+  "personas": {
+    "titulo": "Personas con acceso",
+    "texto": "Las cuentas del gestor y qué puede hacer cada una.",
+    "sinPermisoTitulo": "Solo para administradores",
+    "sinPermisoTexto": "Las cuentas del gestor las administra un administrador. Pídele lo que necesites.",
+    "sinConfigurar": "Falta configurar el servidor para administrar cuentas (la clave SUPABASE_SERVICE_ROLE_KEY en Vercel). Avísale a quien administra Vercel.",
+    "nueva": "Agregar una persona",
+    "nombre": "Nombre",
+    "correo": "Correo",
+    "rol": "Rol",
+    "ayudaRol": {
+      "editor": "Escribe y corrige las fichas, y las manda a revisión.",
+      "revisor": "Lo mismo que un editor, y además aprueba o devuelve las fichas.",
+      "admin": "Todo, incluidos los textos de las pantallas, las cuentas y la copia de respaldo."
+    },
+    "crear": "Crear la cuenta",
+    "faltanDatos": "Escribe el nombre y el correo.",
+    "yaExiste": "Ya hay una cuenta con ese correo. Búscala en la lista.",
+    "entregar": {
+      "titulo": "Contraseña temporal de {{nombre}}",
+      "texto": "Entrégasela junto con su correo ({{correo}}). Al entrar, el gestor le pedirá elegir su propia contraseña.",
+      "unaVez": "Solo se muestra ahora. Si se pierde, dale una nueva desde la lista.",
+      "copiar": "Copiar",
+      "copiada": "Copiada",
+      "listo": "Listo"
+    },
+    "lista": "Cuentas",
+    "tu": "Tú",
+    "tuRol": "Tu rol. Otro administrador puede cambiarlo.",
+    "temporal": "Contraseña temporal",
+    "sinAcceso": "Sin acceso",
+    "nuncaEntro": "Todavía no ha entrado",
+    "restablecer": "Nueva contraseña temporal",
+    "confirmarRestablecer": "¿Darle a {{nombre}} una contraseña temporal nueva? La que tiene ahora dejará de funcionar.",
+    "columnas": {
+      "persona": "Persona",
+      "acceso": "Último acceso"
+    },
+    "rolDe": "Rol de {{nombre}}"
+  },
+  "cambiarClave": {
+    "titulo": "Elige tu contraseña",
+    "texto": "Entraste con una contraseña temporal. Elige una propia para seguir.",
+    "nueva": "Contraseña nueva",
+    "ayuda": "Al menos {{minimo}} caracteres.",
+    "repetir": "Repite la contraseña",
+    "boton": "Guardar mi contraseña",
+    "errores": {
+      "corta": "La contraseña debe tener al menos {{minimo}} caracteres.",
+      "noCoinciden": "Las dos contraseñas no son iguales.",
+      "fallo": "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+    }
   },
   "publicar": {
     "sinPermisoTitulo": "Solo para administradores",
@@ -610,6 +666,13 @@
       "paso1": "Elige la pantalla: toca su dibujo.",
       "paso2": "Elige el idioma: español, kaqchikel o inglés.",
       "paso3": "Escribe el texto nuevo, mira cómo queda en el teléfono y presiona «Guardar cambios»."
+    },
+    "personas": {
+      "titulo": "Aquí das acceso al gestor",
+      "texto": "Cada persona entra con su propio correo. Tú creas la cuenta con una contraseña temporal; al entrar por primera vez, el gestor le pide elegir la suya.",
+      "paso1": "Escribe su nombre y su correo, y elige su rol.",
+      "paso2": "Copia la contraseña temporal y entrégasela en persona o por mensaje.",
+      "paso3": "Si alguien olvida su contraseña, dale una temporal nueva desde la lista."
     },
     "publicar": {
       "titulo": "Aquí guardas la copia de respaldo",

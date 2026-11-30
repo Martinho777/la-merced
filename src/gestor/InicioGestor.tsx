@@ -7,6 +7,7 @@ import {
   MapPin,
   MessageSquareText,
   PenLine,
+  UsersRound,
   type LucideIcon,
 } from 'lucide-react'
 import { Insignia } from '@/componentes/Insignia'
@@ -21,6 +22,7 @@ const ICONO: Record<Seccion, LucideIcon> = {
   ubicacion: MapPin,
   faltantes: ClipboardList,
   textos: MessageSquareText,
+  personas: UsersRound,
   publicar: DatabaseBackup,
 }
 
@@ -33,8 +35,8 @@ export function InicioGestor({ rol }: { rol: Rol }) {
   const navegar = useNavigate()
   const [pendiente] = useState(hayCambiosSinPublicar)
   const visibles = seccionesVisibles(rol)
-  // «Publicar» no es una tarea más: es la copia de respaldo, aparte y al final.
-  const tareas = visibles.filter((seccion) => seccion !== 'publicar')
+  // Las cuentas y la copia de respaldo no son tareas de contenido: van aparte, al final (solo admin).
+  const tareas = visibles.filter((seccion) => seccion !== 'publicar' && seccion !== 'personas')
 
   return (
     <section className="gestor__seccion">
@@ -55,12 +57,22 @@ export function InicioGestor({ rol }: { rol: Rol }) {
         ))}
       </ul>
 
-      {visibles.includes('publicar') && (
+      {(visibles.includes('publicar') || visibles.includes('personas')) && (
         <section className="gestor__grupo" aria-labelledby="inicio-mantenimiento">
           <h2 id="inicio-mantenimiento" className="gestor__subtitulo texto-heading">
             {t('inicio.mantenimiento')}
           </h2>
           <ul className="gestor__lista inicio__tareas">
+            {visibles.includes('personas') && (
+              <li>
+                <Tarjeta
+                  icono={ICONO.personas}
+                  titulo={t('inicio.personas.titulo')}
+                  subtitulo={t('inicio.personas.texto')}
+                  onPresionar={() => navegar(RUTA_SECCION.personas)}
+                />
+              </li>
+            )}
             <li
               className={
                 pendiente ? 'inicio__respaldo inicio__respaldo--llamar' : 'inicio__respaldo'

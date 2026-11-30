@@ -1,0 +1,157 @@
+/* «Personas» (PantallaPersonas.tsx): cuentas del gestor. Solo tokens; archivo aparte de gestor.css.
+   Pensada para computadora (gestor-max): el formulario en una fila y las cuentas como tabla. En una
+   pantalla angosta, las columnas bajan una debajo de otra. */
+
+/* --- Formulario: tarjeta con los tres campos en fila y el botón abajo a la derecha --- */
+
+.personas__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--pad-card);
+  border: var(--border-hairline) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.personas__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--content-max) * 0.5)), 1fr));
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.personas__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+
+.personas__pie-texto {
+  display: flex;
+  flex: 1 1 calc(var(--content-max) * 0.8);
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.personas__pie-texto p {
+  margin: 0;
+}
+
+/* --- Contraseña temporal recién creada: mismo panel de información que la explicación de Santi
+   (ink sobre sky-50, contraste.md); la contraseña, ink sobre surface. --- */
+
+.personas__entregar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--pad-card);
+  border: var(--border-control) solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--sky-50);
+  color: var(--ink);
+}
+
+.personas__entregar h2,
+.personas__entregar p {
+  margin: 0;
+}
+
+.personas__contrasena {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  user-select: all;
+}
+
+.personas__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- Cuentas como tabla (mismo estilo que la lista de puntos, lista.css). El encabezado y las filas
+   usan las mismas medidas, así las columnas se alinean. --- */
+
+.tabla-personas {
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.tabla-personas__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabla-personas__lista li + li {
+  border-block-start: var(--border-hairline) solid var(--border);
+}
+
+.tabla-personas__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink);
+}
+
+.tabla-personas__encabezado {
+  border-block-end: var(--border-hairline) solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+}
+
+.tabla-personas__persona {
+  display: flex;
+  flex: 2 1 calc(var(--content-max) * 0.45);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.tabla-personas__persona p,
+.tabla-personas__acceso,
+.tabla-personas__rol p {
+  margin: 0;
+}
+
+.tabla-personas__nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.tabla-personas__acceso {
+  flex: 1 1 calc(var(--content-max) * 0.25);
+}
+
+.tabla-personas__rol {
+  flex: 0 0 calc(var(--content-max) * 0.4);
+}
+
+/* Columna de la acción: ancho fijo para que las filas sin botón (la tuya) no corran las demás. */
+.tabla-personas__accion {
+  display: flex;
+  flex: 0 0 calc(var(--content-max) * 0.6);
+  justify-content: flex-end;
+}
+
+/* Cuenta sin rol: el selector se marca con el color de error, como un campo inválido. */
+.campo__control--sin-rol {
+  border-color: var(--error);
+}
+
+/* El botón de la fila no se parte en dos líneas: la columna ya le reserva el ancho. */
+.tabla-personas__accion .boton {
+  white-space: nowrap;
+}

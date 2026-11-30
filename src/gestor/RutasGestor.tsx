@@ -7,14 +7,15 @@ import { EditorUbicaciones } from '@/gestor/EditorUbicaciones'
 import { InicioGestor } from '@/gestor/InicioGestor'
 import { ListaPuntos } from '@/gestor/ListaPuntos'
 import { PantallaFaltantes } from '@/gestor/PantallaFaltantes'
+import { PantallaPersonas } from '@/gestor/PantallaPersonas'
 import { PantallaPublicar } from '@/gestor/PantallaPublicar'
 
 /**
  * Rutas del gestor para un usuario con rol (van dentro de `/gestor/*`): el inicio con las tareas y una
- * dirección por tarea, cada una con su botón de volver al inicio. `/gestor/textos` y
- * `/gestor/publicar` existen para todos los roles, pero solo montan su pantalla para un admin.
+ * dirección por tarea, cada una con su botón de volver al inicio. `/gestor/textos`, `/gestor/personas`
+ * y `/gestor/publicar` existen para todos los roles, pero solo montan su pantalla para un admin.
  */
-export function RutasGestor({ rol }: { rol: Rol }) {
+export function RutasGestor({ rol, usuarioId }: { rol: Rol; usuarioId: string }) {
   const navegar = useNavigate()
   const inicio = <InicioGestor rol={rol} />
 
@@ -30,6 +31,7 @@ export function RutasGestor({ rol }: { rol: Rol }) {
         <Route path="ubicaciones" element={<EditorUbicaciones rol={rol} />} />
         <Route path="textos" element={<EditorTextos rol={rol} />} />
         <Route path="faltantes" element={<PantallaFaltantes />} />
+        <Route path="personas" element={<PantallaPersonas rol={rol} usuarioId={usuarioId} />} />
         <Route path="publicar" element={<PantallaPublicar rol={rol} />} />
         <Route path="*" element={inicio} />
       </Routes>
