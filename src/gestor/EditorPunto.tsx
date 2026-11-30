@@ -336,9 +336,6 @@ export function EditorPunto({ rol }: { rol: Rol }) {
         {ficha?.estado === 'aprobado' && (
           <p className="gestor__aviso texto-small">{t('editor.publicada')}</p>
         )}
-        {idioma === 'cak' && (
-          <p className="gestor__aviso texto-small">{t('editor.revisionKaqchikel')}</p>
-        )}
 
         <form className="gestor__formulario" onSubmit={guardar} noValidate lang={idioma}>
           <Campo

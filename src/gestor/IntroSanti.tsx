@@ -7,13 +7,14 @@ import { Santi } from '@/componentes/Santi/Santi'
 import { RolGestor } from '@/gestor/contexto'
 import '@/gestor/intro.css'
 
-export type SeccionIntro = 'fichas' | 'ubicacion' | 'faltantes' | 'textos' | 'publicar'
+export type SeccionIntro = 'fichas' | 'ubicacion' | 'faltantes' | 'textos' | 'personas' | 'publicar'
 
 const POSE: Record<SeccionIntro, SantiPose> = {
   fichas: 'reading',
   ubicacion: 'point',
   faltantes: 'thinking',
   textos: 'phone',
+  personas: 'wave',
   publicar: 'excited',
 }
 

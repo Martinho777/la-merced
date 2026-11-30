@@ -5,8 +5,8 @@ import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 /**
- * Solo en `npm run dev`: atiende POST /api/publicar con la misma función que usa Vercel
- * (api/publicar.ts), para probar «Publicar» en local. Las variables salen de .env.local.
+ * Solo en `npm run dev`: atiende /api/publicar y /api/usuarios con las mismas funciones que usa Vercel
+ * (carpeta api/), para probarlas en local. Las variables salen de .env.local.
  */
 function funcionesLocales(): Plugin {
   return {
@@ -14,31 +14,46 @@ function funcionesLocales(): Plugin {
     apply: 'serve',
     configureServer(server) {
       Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), ''))
-      server.middlewares.use('/api/publicar', async (req, res) => {
-        try {
-          const modulo = (await server.ssrLoadModule('/api/publicar.ts')) as {
-            POST: (r: Request) => Promise<Response>
+      for (const funcion of ['publicar', 'usuarios']) {
+        server.middlewares.use(`/api/${funcion}`, async (req, res) => {
+          try {
+            const modulo = (await server.ssrLoadModule(`/api/${funcion}.ts`)) as Record<
+              string,
+              ((r: Request) => Promise<Response>) | undefined
+            >
+            const metodo = req.method ?? 'GET'
+            const atender = modulo[metodo]
+            if (!atender) {
+              res.statusCode = 405
+              res.end()
+              return
+            }
+            const cabeceras = new Headers()
+            for (const [clave, valor] of Object.entries(req.headers)) {
+              if (typeof valor === 'string') cabeceras.set(clave, valor)
+            }
+            let cuerpo: string | undefined
+            if (metodo !== 'GET' && metodo !== 'HEAD') {
+              const partes: Buffer[] = []
+              for await (const parte of req) partes.push(parte as Buffer)
+              cuerpo = Buffer.concat(partes).toString('utf8') || undefined
+            }
+            const respuesta = await atender(
+              new Request(`http://localhost${req.url ?? ''}`, {
+                method: metodo,
+                headers: cabeceras,
+                body: cuerpo,
+              }),
+            )
+            res.statusCode = respuesta.status
+            respuesta.headers.forEach((valor, clave) => res.setHeader(clave, valor))
+            res.end(await respuesta.text())
+          } catch (error) {
+            res.statusCode = 500
+            res.end(String(error))
           }
-          const cabeceras = new Headers()
-          for (const [clave, valor] of Object.entries(req.headers)) {
-            if (typeof valor === 'string') cabeceras.set(clave, valor)
-          }
-          if (req.method !== 'POST') {
-            res.statusCode = 405
-            res.end()
-            return
-          }
-          const respuesta = await modulo.POST(
-            new Request(`http://localhost${req.url ?? ''}`, { method: 'POST', headers: cabeceras }),
-          )
-          res.statusCode = respuesta.status
-          respuesta.headers.forEach((valor, clave) => res.setHeader(clave, valor))
-          res.end(await respuesta.text())
-        } catch (error) {
-          res.statusCode = 500
-          res.end(String(error))
-        }
-      })
+        })
+      }
     },
   }
 }

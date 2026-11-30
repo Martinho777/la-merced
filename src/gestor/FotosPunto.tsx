@@ -43,19 +43,32 @@ function CamposFoto({
 
   return (
     <>
-      <Campo
-        etiqueta={t('fotos.campos.altEs')}
-        ayuda={t('fotos.campos.altEsAyuda')}
-        error={faltaAlt ? t('fotos.faltaAlt') : undefined}
-        requisito="obligatorio"
-        {...campo('textoAlternativoEs')}
-      />
-      <Campo
-        etiqueta={t('fotos.campos.altEn')}
-        lang="en"
-        requisito="opcional"
-        {...campo('textoAlternativoEn')}
-      />
+      {/* Un mismo dato en los tres idiomas, juntos: la foto es una sola para todas las fichas. */}
+      <fieldset className="fotos__alt">
+        <legend className="texto-heading">{t('fotos.campos.alt')}</legend>
+        <p className="fotos__alt-ayuda gestor__texto texto-small">{t('fotos.campos.altAyuda')}</p>
+        <div className="fotos__alt-idiomas">
+          <Campo
+            etiqueta={t('idiomas.es')}
+            lang="es"
+            error={faltaAlt ? t('fotos.faltaAlt') : undefined}
+            requisito="obligatorio"
+            {...campo('textoAlternativoEs')}
+          />
+          <Campo
+            etiqueta={t('idiomas.en')}
+            lang="en"
+            requisito="opcional"
+            {...campo('textoAlternativoEn')}
+          />
+          <Campo
+            etiqueta={t('idiomas.cak')}
+            lang="cak"
+            requisito="opcional"
+            {...campo('textoAlternativoCak')}
+          />
+        </div>
+      </fieldset>
       <Campo
         etiqueta={t('fotos.campos.credito')}
         ayuda={t('fotos.campos.creditoAyuda')}
@@ -584,7 +597,7 @@ export function FotosPunto({
 }: {
   punto: Punto
   /** Avisa si hay foto del detalle y cuántas históricas, para el estado del paso. */
-  alResumir?: (resumen: { detalle: boolean; historicas: number }) => void
+  alResumir?: (resumen: { detalle: boolean; historicas: number; altDetalle: string[] }) => void
 }) {
   const { t } = useTranslation('gestor')
   const [fotos, setFotos] = useState<FotoGestor[] | null>(null)
@@ -606,7 +619,20 @@ export function FotosPunto({
   const historicas = (fotos ?? []).filter((f) => f.tipo === 'foto_historica')
 
   useEffect(() => {
-    if (fotos) alResumir?.({ detalle: detalle !== null, historicas: historicas.length })
+    if (fotos) {
+      const alt = {
+        es: detalle?.textoAlternativoEs,
+        en: detalle?.textoAlternativoEn,
+        cak: detalle?.textoAlternativoCak,
+      }
+      alResumir?.({
+        detalle: detalle !== null,
+        historicas: historicas.length,
+        altDetalle: Object.entries(alt)
+          .filter(([, texto]) => texto?.trim())
+          .map(([idioma]) => idioma),
+      })
+    }
     // alResumir cambia en cada render del editor; solo importa cuando cambian las fotos.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fotos])

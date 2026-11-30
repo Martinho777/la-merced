@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { RUTA_SECCION, seccionDe, seccionesVisibles } from '@/gestor/secciones'
 
 describe('secciones del gestor', () => {
-  it('editor y revisor ven Fichas, Ubicación y Faltantes; solo el admin ve Textos y Publicar', () => {
+  it('editor y revisor ven Fichas, Ubicación y Faltantes; solo el admin ve Textos, Personas y Publicar', () => {
     expect(seccionesVisibles('editor')).toEqual(['fichas', 'ubicacion', 'faltantes'])
     expect(seccionesVisibles('revisor')).toEqual(['fichas', 'ubicacion', 'faltantes'])
     expect(seccionesVisibles('admin')).toEqual([
@@ -10,6 +10,7 @@ describe('secciones del gestor', () => {
       'ubicacion',
       'faltantes',
       'textos',
+      'personas',
       'publicar',
     ])
   })
@@ -24,6 +25,7 @@ describe('secciones del gestor', () => {
       ubicacion: '/gestor/ubicaciones',
       faltantes: '/gestor/faltantes',
       textos: '/gestor/textos',
+      personas: '/gestor/personas',
       publicar: '/gestor/publicar',
     })
   })
@@ -37,6 +39,7 @@ describe('secciones del gestor', () => {
     expect(seccionDe('/gestor/textos/')).toBe('textos')
     expect(seccionDe('/gestor/faltantes')).toBe('faltantes')
     expect(seccionDe('/gestor/publicar')).toBe('publicar')
+    expect(seccionDe('/gestor/personas')).toBe('personas')
   })
 
   it('editar una ficha no es una tarea del inicio', () => {

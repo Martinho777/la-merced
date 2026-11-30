@@ -265,3 +265,8 @@ Necesita Node 22 o más reciente.
   (`VERCEL_DEPLOY_HOOK_URL`, variable solo del servidor, **pendiente de configurar**). El build corre
   `scripts/incluir-instantanea.mjs`, que copia la publicación a `dist/respaldo/publicacion.json`. Si la base
   falla o tarda más de 6 s, la app del visitante lee ese archivo (`src/datos/respaldo.ts`).
+- **Cuentas del gestor («Personas», solo admin):** la función `api/usuarios.ts` crea cuentas con una
+  contraseña temporal y da contraseñas temporales nuevas. Necesita `SUPABASE_SERVICE_ROLE_KEY` (Supabase →
+  Project Settings → API Keys), **secreta y solo del servidor**: se carga en Vercel (Production) sin
+  prefijo `VITE_`, nunca en el repo ni en Preview. Para probar en local, en `.env.local`. Sin ella, la
+  sección lo explica y no crea nada. Cambiar el rol no la usa: va directo a `perfiles` (RLS, solo admin).

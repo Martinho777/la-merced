@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import { LogOut } from 'lucide-react'
 import { Boton } from '@/componentes/Boton'
 import { alCambiarSesion, cerrarSesion, obtenerSesion, type SesionGestor } from '@/datos/sesion'
 import { FijarEncabezado, type ContextoEncabezado } from '@/gestor/contexto'
 import { NavegacionGestor } from '@/gestor/NavegacionGestor'
+import { PantallaCambiarClave } from '@/gestor/PantallaCambiarClave'
 import { PantallaEntrar } from '@/gestor/PantallaEntrar'
 import { RutasGestor } from '@/gestor/RutasGestor'
+import { RUTA_INICIO } from '@/gestor/secciones'
 import '@/gestor/i18n'
 import './gestor.css'
 
@@ -67,6 +70,7 @@ export function Gestor() {
   const [estado, setEstado] = useState<Estado>({ tipo: 'cargando' })
   const [intento, setIntento] = useState(0)
   const [contexto, setContexto] = useState<ContextoEncabezado | null>(null)
+  const navegar = useNavigate()
 
   useEffect(() => {
     let vigente = true
@@ -126,12 +130,25 @@ export function Gestor() {
   }
 
   const { sesion } = estado
+  // Con la contraseña temporal que le dio un admin, primero la cambia; después, el gestor normal.
+  if (sesion.debeCambiarClave) {
+    return (
+      <PantallaCambiarClave
+        alTerminar={() => {
+          // Al inicio del gestor, no a la dirección que había quedado abierta en esa pestaña.
+          navegar(RUTA_INICIO, { replace: true })
+          setEstado({ tipo: 'conSesion', sesion: { ...sesion, debeCambiarClave: false } })
+        }}
+        alSalir={() => void salir()}
+      />
+    )
+  }
   return (
     <FijarEncabezado.Provider value={setContexto}>
       <div className="gestor">
         <EncabezadoGestor sesion={sesion} contexto={contexto} alSalir={() => void salir()} />
         {sesion.rol ? (
-          <RutasGestor rol={sesion.rol} />
+          <RutasGestor rol={sesion.rol} usuarioId={sesion.usuarioId} />
         ) : (
           <section className="gestor__titulos">
             <h1 className="gestor__titulo texto-title-1">{t('sesion.sinRolTitulo')}</h1>

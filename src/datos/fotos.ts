@@ -8,10 +8,14 @@ import type { Json } from '@/lib/tipos-db'
 
 export type TipoFoto = 'foto' | 'foto_historica'
 
-/** Datos editables de una foto. El texto alternativo en español es obligatorio (accesibilidad). */
+/**
+ * Datos editables de una foto. El texto alternativo en español es obligatorio (accesibilidad); en inglés
+ * y kaqchikel es opcional (sin él, la app muestra el de español).
+ */
 export type DatosFoto = {
   textoAlternativoEs: string
   textoAlternativoEn: string
+  textoAlternativoCak: string
   credito: string
   fechaOriginal: string
   derechos: string
@@ -46,11 +50,22 @@ type FilaMedio = {
 
 const COLUMNAS = 'id, tipo, ruta, orden, credito, fecha_original, derechos, texto_alternativo'
 
-function textoDe(textos: Json, idioma: 'es' | 'en'): string {
-  if (typeof textos !== 'object' || textos === null || Array.isArray(textos)) return ''
-  const texto = textos[idioma]
-  return typeof texto === 'string' ? texto : ''
+/** Idiomas del texto alternativo y el campo del formulario de cada uno. */
+const CAMPO_ALT = {
+  es: 'textoAlternativoEs',
+  en: 'textoAlternativoEn',
+  cak: 'textoAlternativoCak',
+} as const satisfies Record<string, keyof DatosFoto>
+
+/** Los textos guardados como objeto { idioma: texto }; lo que no sea texto se ignora. */
+function textosDe(textos: Json | undefined): Record<string, string> {
+  if (typeof textos !== 'object' || textos === null || Array.isArray(textos)) return {}
+  return Object.fromEntries(
+    Object.entries(textos).filter((par): par is [string, string] => typeof par[1] === 'string'),
+  )
 }
+
+const textoDe = (textos: Json, idioma: keyof typeof CAMPO_ALT) => textosDe(textos)[idioma] ?? ''
 
 function fotoGestor(fila: FilaMedio): FotoGestor {
   return {
@@ -64,14 +79,23 @@ function fotoGestor(fila: FilaMedio): FotoGestor {
     derechos: fila.derechos ?? '',
     textoAlternativoEs: textoDe(fila.texto_alternativo, 'es'),
     textoAlternativoEn: textoDe(fila.texto_alternativo, 'en'),
+    textoAlternativoCak: textoDe(fila.texto_alternativo, 'cak'),
   }
 }
 
-/** Columnas de la tabla medios a partir de los datos del formulario. */
-export function columnasDe(datos: DatosFoto) {
+/**
+ * Columnas de la tabla medios a partir de los datos del formulario. `guardado` es el texto alternativo que
+ * ya tiene la foto: se conserva lo que el formulario no maneja (p. ej. un idioma que llegó por la
+ * importación), y un idioma que se vació en el formulario se quita.
+ */
+export function columnasDe(datos: DatosFoto, guardado?: Json) {
   const opcional = (texto: string) => texto.trim() || null
-  const textoAlternativo: Record<string, string> = { es: datos.textoAlternativoEs.trim() }
-  if (datos.textoAlternativoEn.trim()) textoAlternativo.en = datos.textoAlternativoEn.trim()
+  const textoAlternativo = textosDe(guardado)
+  for (const [idioma, campo] of Object.entries(CAMPO_ALT)) {
+    const texto = datos[campo].trim()
+    if (texto) textoAlternativo[idioma] = texto
+    else delete textoAlternativo[idioma]
+  }
   return {
     texto_alternativo: textoAlternativo,
     credito: opcional(datos.credito),
@@ -158,9 +182,14 @@ export async function actualizarFoto(id: string, datos: DatosFoto): Promise<Foto
   if (!datos.textoAlternativoEs.trim()) {
     throw new Error('La foto necesita un texto alternativo en español.')
   }
+  // Lo guardado ahora (no lo que se leyó al abrir): así no se pierde un idioma agregado mientras tanto.
+  const actual = await supabase.from('medios').select('texto_alternativo').eq('id', id).single()
+  if (actual.error) {
+    throw new Error(`No se pudieron guardar los datos de la foto: ${actual.error.message}`)
+  }
   const { data, error } = await supabase
     .from('medios')
-    .update(columnasDe(datos))
+    .update(columnasDe(datos, actual.data.texto_alternativo))
     .eq('id', id)
     .select(COLUMNAS)
     .single()

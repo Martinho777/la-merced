@@ -38,7 +38,10 @@ const punto = (
   zona: 'fachada-principal',
   fichas: { es, en, cak },
 })
-const completos: ResumenMedios = { fotos: { detalle: true, historicas: 0 }, fuentes: 1 }
+const completos: ResumenMedios = {
+  fotos: { detalle: true, historicas: 0, altDetalle: ['es'] },
+  fuentes: 1,
+}
 
 describe('pasos del editor', () => {
   it('textos: completo con nombre, qué ves e historia; falta algo si no', () => {
@@ -65,7 +68,7 @@ describe('pasos del editor', () => {
   })
 
   it('fotos: falta la del detalle; las históricas son opcionales', () => {
-    const sinDetalle = { ...completos, fotos: { detalle: false, historicas: 3 } }
+    const sinDetalle = { ...completos, fotos: { detalle: false, historicas: 3, altDetalle: [] } }
     expect(estadoDePaso('fotos', punto(ficha()), sinDetalle)).toBe('pendiente')
     expect(estadoDePaso('fotos', punto(ficha()), completos)).toBe('opcional')
     // Mientras cargan, se considera que falta.
@@ -181,6 +184,19 @@ describe('revisión por idioma', () => {
       'queVes',
       'historia',
     ])
+    // El texto alternativo de la foto es por idioma: obligatorio en español, opcional en los demás.
+    const alt = (lista: typeof en) => lista.find((r) => r.clave === 'altFoto')
+    expect(alt(requisitosDeIdioma(datos, completos, 'es'))).toMatchObject({
+      obligatorio: true,
+      cumplido: true,
+      comun: false,
+    })
+    expect(alt(en)).toMatchObject({ obligatorio: false, cumplido: false })
+    const conCak = {
+      ...completos,
+      fotos: { detalle: true, historicas: 0, altDetalle: ['es', 'cak'] },
+    }
+    expect(alt(requisitosDeIdioma(datos, conCak, 'cak'))?.cumplido).toBe(true)
     // Fotos y fuentes son del punto: iguales en todos los idiomas.
     expect(en.filter((r) => r.comun).map((r) => r.clave)).toEqual([
       'fotoDetalle',

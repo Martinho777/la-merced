@@ -45,6 +45,7 @@ const { borrarFoto, columnasDe, rutaNueva, subirFoto } = await import('@/datos/f
 const datos = {
   textoAlternativoEs: ' Portada de piedra ',
   textoAlternativoEn: '',
+  textoAlternativoCak: '',
   credito: 'Archivo X',
   fechaOriginal: ' ',
   derechos: '',
@@ -73,6 +74,27 @@ describe('fotos del gestor', () => {
       es: 'Portada de piedra',
       en: 'Stone portal',
     })
+  })
+
+  it('guarda el kaqchikel y conserva lo que el formulario no maneja', () => {
+    const guardado = { es: 'Texto viejo', en: 'Old text', fr: 'Portail', cak: 5 }
+    expect(
+      columnasDe({ ...datos, textoAlternativoCak: ' texto cak de prueba ' }, guardado)
+        .texto_alternativo,
+    ).toEqual({
+      es: 'Portada de piedra',
+      // El inglés se vació en el formulario: se quita. Otro idioma guardado se conserva.
+      fr: 'Portail',
+      cak: 'texto cak de prueba',
+    })
+  })
+
+  it('al editar una foto lee lo guardado antes de actualizar', async () => {
+    const { actualizarFoto } = await import('@/datos/fotos')
+    await actualizarFoto('m1', datos)
+    const metodos = llamadas.map((l) => l.metodo)
+    expect(metodos.indexOf('medios.select')).toBeLessThan(metodos.indexOf('medios.update'))
+    expect(llamadas.find((l) => l.metodo === 'medios.select')?.args).toEqual(['texto_alternativo'])
   })
 
   it('arma rutas únicas dentro de fotos/', () => {

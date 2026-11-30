@@ -18,6 +18,7 @@ export type Database = {
           historia: string | null
           id: string
           idioma: Database['public']['Enums']['idioma']
+          procedencia: Json | null
           punto_id: string
           que_ves: string | null
           revisado_en: string | null
@@ -34,6 +35,7 @@ export type Database = {
           historia?: string | null
           id?: string
           idioma: Database['public']['Enums']['idioma']
+          procedencia?: Json | null
           punto_id: string
           que_ves?: string | null
           revisado_en?: string | null
@@ -50,6 +52,7 @@ export type Database = {
           historia?: string | null
           id?: string
           idioma?: Database['public']['Enums']['idioma']
+          procedencia?: Json | null
           punto_id?: string
           que_ves?: string | null
           revisado_en?: string | null
@@ -87,6 +90,7 @@ export type Database = {
           cita: string
           creado_en: string
           id: string
+          procedencia: Json | null
           tipo: string
           url: string | null
         }
@@ -95,6 +99,7 @@ export type Database = {
           cita: string
           creado_en?: string
           id?: string
+          procedencia?: Json | null
           tipo: string
           url?: string | null
         }
@@ -103,6 +108,7 @@ export type Database = {
           cita?: string
           creado_en?: string
           id?: string
+          procedencia?: Json | null
           tipo?: string
           url?: string | null
         }
@@ -122,6 +128,7 @@ export type Database = {
           idioma: Database['public']['Enums']['idioma'] | null
           orden: number
           peso_bytes: number | null
+          procedencia: Json | null
           punto_id: string | null
           ruta: string
           texto_alternativo: Json
@@ -140,6 +147,7 @@ export type Database = {
           idioma?: Database['public']['Enums']['idioma'] | null
           orden?: number
           peso_bytes?: number | null
+          procedencia?: Json | null
           punto_id?: string | null
           ruta: string
           texto_alternativo?: Json
@@ -158,6 +166,7 @@ export type Database = {
           idioma?: Database['public']['Enums']['idioma'] | null
           orden?: number
           peso_bytes?: number | null
+          procedencia?: Json | null
           punto_id?: string | null
           ruta?: string
           texto_alternativo?: Json
@@ -196,6 +205,56 @@ export type Database = {
           rol?: Database['public']['Enums']['rol_usuario'] | null
         }
         Relationships: []
+      }
+      publicaciones: {
+        Row: {
+          actualizado_en: string
+          contenido: string | null
+          creada_por: string | null
+          creado_en: string
+          desplegado_en: string | null
+          error: string | null
+          estado: Database['public']['Enums']['estado_publicacion']
+          id: string
+          resumen: Json
+          sha256: string | null
+          version: number
+        }
+        Insert: {
+          actualizado_en?: string
+          contenido?: string | null
+          creada_por?: string | null
+          creado_en?: string
+          desplegado_en?: string | null
+          error?: string | null
+          estado?: Database['public']['Enums']['estado_publicacion']
+          id?: string
+          resumen?: Json
+          sha256?: string | null
+          version?: never
+        }
+        Update: {
+          actualizado_en?: string
+          contenido?: string | null
+          creada_por?: string | null
+          creado_en?: string
+          desplegado_en?: string | null
+          error?: string | null
+          estado?: Database['public']['Enums']['estado_publicacion']
+          id?: string
+          resumen?: Json
+          sha256?: string | null
+          version?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'publicaciones_creada_por_fkey'
+            columns: ['creada_por']
+            isOneToOne: false
+            referencedRelation: 'perfiles'
+            referencedColumns: ['id']
+          },
+        ]
       }
       punto_fuentes: {
         Row: {
@@ -375,8 +434,28 @@ export type Database = {
     }
     Functions: {
       es_admin: { Args: never; Returns: boolean }
+      es_archivo_de_medios_valido: {
+        Args: { nombre: string }
+        Returns: boolean
+      }
       es_carpeta_de_medios: { Args: { nombre: string }; Returns: boolean }
       es_personal: { Args: never; Returns: boolean }
+      instantanea_para_desplegar: {
+        Args: never
+        Returns: {
+          contenido: string
+          estado: Database['public']['Enums']['estado_publicacion']
+          sha256: string
+          version: number
+        }[]
+      }
+      reordenar_puntos: {
+        Args: { p_ids: string[]; p_zona_id: string }
+        Returns: {
+          nuevo_orden: number
+          punto_id: string
+        }[]
+      }
       rol_actual: {
         Args: never
         Returns: Database['public']['Enums']['rol_usuario']
@@ -384,6 +463,7 @@ export type Database = {
     }
     Enums: {
       estado_contenido: 'borrador' | 'revision' | 'aprobado'
+      estado_publicacion: 'generando' | 'desplegando' | 'publicada' | 'fallida'
       idioma: 'es' | 'cak' | 'en'
       nivel_confianza: 'documentado' | 'probable' | 'especulativo'
       rol_usuario: 'editor' | 'revisor' | 'admin'
@@ -510,6 +590,7 @@ export const Constants = {
   public: {
     Enums: {
       estado_contenido: ['borrador', 'revision', 'aprobado'],
+      estado_publicacion: ['generando', 'desplegando', 'publicada', 'fallida'],
       idioma: ['es', 'cak', 'en'],
       nivel_confianza: ['documentado', 'probable', 'especulativo'],
       rol_usuario: ['editor', 'revisor', 'admin'],

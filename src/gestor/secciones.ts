@@ -6,7 +6,7 @@
 
 import type { Rol } from '@/datos/sesion'
 
-export type Seccion = 'fichas' | 'ubicacion' | 'faltantes' | 'textos' | 'publicar'
+export type Seccion = 'fichas' | 'ubicacion' | 'faltantes' | 'textos' | 'personas' | 'publicar'
 
 export const RUTA_INICIO = '/gestor'
 
@@ -15,17 +15,18 @@ export const RUTA_SECCION: Record<Seccion, string> = {
   ubicacion: '/gestor/ubicaciones',
   faltantes: '/gestor/faltantes',
   textos: '/gestor/textos',
+  personas: '/gestor/personas',
   publicar: '/gestor/publicar',
 }
 
 /**
  * Secciones que ve cada rol: editor y revisor, fichas, ubicación y faltantes; admin, además, los
- * textos y «Publicar». Sin rol, ninguna. Ocultar no protege: el servidor y la base vuelven a revisar.
+ * textos, las cuentas del gestor («Personas») y «Publicar». Sin rol, ninguna. Ocultar no protege: el servidor y la base vuelven a revisar.
  */
 export function seccionesVisibles(rol: Rol | null): Seccion[] {
   if (!rol) return []
   const comunes: Seccion[] = ['fichas', 'ubicacion', 'faltantes']
-  return rol === 'admin' ? [...comunes, 'textos', 'publicar'] : comunes
+  return rol === 'admin' ? [...comunes, 'textos', 'personas', 'publicar'] : comunes
 }
 
 const enRuta = (pathname: string, ruta: string) =>
