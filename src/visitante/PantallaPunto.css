@@ -23,14 +23,6 @@
   padding: 0 var(--pad-screen-x);
 }
 
-.confirmacion__encabezado {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
 /* La foto a la derecha y Santi grande abajo a la izquierda, centrados en el alto libre. La imagen de
    Santi trae margen transparente (unos 22% a cada lado): ese margen puede quedar fuera de la pantalla
    (se recorta) o detrás de la foto; el dibujo llega justo al borde de la foto, sin taparla. */
@@ -48,8 +40,10 @@
 
 .confirmacion__santi {
   position: absolute;
-  inset-block-end: var(--space-4);
-  inset-inline-start: -16%;
+  /* Más abajo que la foto: los pies bajan del borde inferior de la tarjeta. */
+  inset-block-end: calc(var(--space-4) * -1);
+  /* Dentro de la columna (no se corta) y con el ala sobre la foto. */
+  inset-inline-start: 0;
   z-index: 1;
   width: 66%;
   pointer-events: none;
@@ -71,13 +65,6 @@
   rotate: 1.5deg;
 }
 
-/* Confirmación corta bajo la foto (contraste.md: green-700 sobre surface). */
-.confirmacion__titulo {
-  margin: 0;
-  color: var(--green-700);
-  text-align: center;
-}
-
 [data-theme='contrast'] .confirmacion__foto {
   outline: var(--border-hairline) solid var(--ink);
 }
@@ -88,11 +75,12 @@
   position: relative;
   padding-bottom: var(--space-6);
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  background: var(--green-700);
+  /* Azul del cielo (contraste.md: surface sobre sky-700). */
+  background: var(--sky-700);
   color: var(--text-on-dark);
 }
 
-/* La barra superior es la de siempre, sobre el verde: texto blanco y foco visible. */
+/* La barra superior es la de siempre, sobre el azul: texto blanco y foco visible. */
 .ficha__encabezado .barra-superior {
   background: transparent;
 }
@@ -132,7 +120,7 @@
 }
 
 /* Santi parado en el borde del encabezado: sus pies (al 90,2% del alto de su imagen, que trae margen
-   transparente debajo) quedan justo en la línea entre el verde y el blanco. No recibe toques, para
+   transparente debajo) quedan justo en la línea entre el azul y el fondo. No recibe toques, para
    no tapar el botón de idioma si salta al celebrar. */
 .ficha__santi {
   position: absolute;

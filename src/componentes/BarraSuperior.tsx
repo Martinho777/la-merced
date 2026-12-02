@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { ChevronLeft, Languages } from 'lucide-react'
 import './BarraSuperior.css'
 
@@ -17,6 +18,8 @@ type Props = {
   }
   /** Borde inferior, solo cuando el contenido pasa por debajo al hacer scroll. */
   conBorde?: boolean
+  /** Contenido compacto entre volver e idioma (p. ej. la leyenda del mapa). */
+  centro?: ReactNode
 }
 
 export function BarraSuperior({
@@ -25,9 +28,18 @@ export function BarraSuperior({
   onVolver,
   idioma,
   conBorde = false,
+  centro,
 }: Props) {
   return (
-    <header className={conBorde ? 'barra-superior barra-superior--con-borde' : 'barra-superior'}>
+    <header
+      className={[
+        'barra-superior',
+        conBorde && 'barra-superior--con-borde',
+        centro && 'barra-superior--con-centro',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       {etiqueta && onVolver && (
         <button
           type="button"
@@ -39,6 +51,7 @@ export function BarraSuperior({
           {etiqueta}
         </button>
       )}
+      {centro && <div className="barra-superior__centro">{centro}</div>}
       {idioma && (
         <button
           type="button"

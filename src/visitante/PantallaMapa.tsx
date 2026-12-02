@@ -6,8 +6,10 @@ import { ilustracionLocalDeZona } from '@/assets/zonas'
 import { BarraProgreso } from '@/componentes/BarraProgreso'
 import { Boton } from '@/componentes/Boton'
 import { MarcadorPunto, MuestraMarcador } from '@/componentes/MarcadorPunto'
-import { Santi } from '@/componentes/Santi/Santi'
+import { duracionHabla } from '@/componentes/Santi/habla'
+import { SantiAnimado } from '@/componentes/Santi/SantiAnimado'
 import { SantiBurbuja } from '@/componentes/SantiBurbuja'
+import { TextoEscrito } from '@/componentes/TextoEscrito'
 import type { PuntoConFicha } from '@/datos/puntos'
 import { idiomaActual } from '@/i18n'
 import type es from '@/i18n/es.json'
@@ -317,6 +319,11 @@ export function PantallaMapa() {
   const puntos = estado.tipo === 'listo' ? estado.recorrido.puntos : []
   const siguiente = siguientePunto(puntos, ruta, completados)
   const avance = progreso(puntos, ruta, completados)
+  const mensajeSanti = ayudaVisible
+    ? t('mapa.ayuda.texto')
+    : siguiente
+      ? t('mapa.santi.siguiente', { numero: siguiente.orden })
+      : t('mapa.santi.libre')
 
   // La ilustración de la base gana; si no hay, la local (src/assets/zonas/).
   const urlIlustracion = estado.tipo === 'listo' ? estado.recorrido.zona.urlIlustracion : null
@@ -362,6 +369,17 @@ export function PantallaMapa() {
         volverA="/zona"
         etiqueta={t('navegacion.zonas')}
         etiquetaAccesible={t('navegacion.volverAZonas')}
+        centro={
+          // Leyenda compacta en la barra: punto pequeño y su nombre debajo, para dejarle el alto al mapa.
+          <ul className="mapa__leyenda" aria-label={t('mapa.leyenda.titulo')}>
+            {(['esencial', 'opcional', 'visitado'] as const).map((tipo) => (
+              <li key={tipo} className="mapa__leyenda-item texto-small">
+                <MuestraMarcador estado={tipo} />
+                {t(`mapa.leyenda.${tipo}`)}
+              </li>
+            ))}
+          </ul>
+        }
       />
       <div className="mapa__cuerpo">
         <h1 className="visualmente-oculto">
@@ -457,29 +475,37 @@ export function PantallaMapa() {
               />
             </>
           )}
-        </div>
 
-        <ul className="mapa__leyenda" aria-label={t('mapa.leyenda.titulo')}>
-          {(['esencial', 'opcional', 'visitado'] as const).map((tipo) => (
-            <li key={tipo} className="mapa__leyenda-item texto-small">
-              <MuestraMarcador estado={tipo} />
-              {t(`mapa.leyenda.${tipo}`)}
-            </li>
-          ))}
-        </ul>
+          {/* «Ver cómo era» como botón de icono en la esquina del mapa; el nombre va en aria-label
+              y en el título (tooltip). Está siempre, también mientras carga. Detiene pointerdown
+              para no empezar un gesto. */}
+          <button
+            type="button"
+            className="mapa__control mapa__ver-como-era"
+            aria-label={t('mapa.verComoEra')}
+            title={t('mapa.verComoEra')}
+            onPointerDown={(evento) => evento.stopPropagation()}
+            onClick={() => navegar(rutaConZona('/ver-como-era', slug))}
+          >
+            <Box className="mapa__control-icono" aria-hidden="true" />
+          </button>
+        </div>
 
         {estado.tipo === 'listo' && (
           <div className="mapa__santi">
-            <Santi pose="head-smile" tamano="sm" />
+            {/* Santi dice el mensaje mientras se escribe; cada mensaje nuevo lo vuelve a decir. */}
+            <SantiAnimado
+              key={mensajeSanti}
+              pose="head-smile"
+              tamano="sm"
+              animacion="habla"
+              duracionHablaMs={duracionHabla(mensajeSanti)}
+            />
             {/* Un solo Santi en pantalla: en la primera visita da la instrucción y, al cerrarla,
                 vuelve a indicar el siguiente punto. No tapa el mapa ni sus controles. */}
             <div className="mapa__santi-mensaje">
               <SantiBurbuja cola="izquierda">
-                {ayudaVisible
-                  ? t('mapa.ayuda.texto')
-                  : siguiente
-                    ? t('mapa.santi.siguiente', { numero: siguiente.orden })
-                    : t('mapa.santi.libre')}
+                <TextoEscrito key={mensajeSanti} texto={mensajeSanti} />
               </SantiBurbuja>
               {ayudaVisible && (
                 <Boton
@@ -496,15 +522,6 @@ export function PantallaMapa() {
             </div>
           </div>
         )}
-
-        <Boton
-          variante="acento"
-          icono={Box}
-          anchoCompleto
-          onClick={() => navegar(rutaConZona('/ver-como-era', slug))}
-        >
-          {t('mapa.verComoEra')}
-        </Boton>
       </div>
     </div>
   )

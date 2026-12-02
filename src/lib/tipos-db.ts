@@ -26,6 +26,7 @@ export type Database = {
           titulo: string
           transcripcion: string | null
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           audio_id?: string | null
@@ -94,6 +95,7 @@ export type Database = {
           tipo: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           cita: string
@@ -131,9 +133,10 @@ export type Database = {
           procedencia: Json | null
           punto_id: string | null
           ruta: string
-          texto_alternativo: Json
+          texto_alternativo: NonNullable<Json>
           tipo: Database['public']['Enums']['tipo_medio']
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           alto?: number | null
@@ -150,7 +153,7 @@ export type Database = {
           procedencia?: Json | null
           punto_id?: string | null
           ruta: string
-          texto_alternativo?: Json
+          texto_alternativo?: NonNullable<Json>
           tipo: Database['public']['Enums']['tipo_medio']
         }
         Update: {
@@ -169,7 +172,7 @@ export type Database = {
           procedencia?: Json | null
           punto_id?: string | null
           ruta?: string
-          texto_alternativo?: Json
+          texto_alternativo?: NonNullable<Json>
           tipo?: Database['public']['Enums']['tipo_medio']
         }
         Relationships: [
@@ -190,6 +193,7 @@ export type Database = {
           nombre: string | null
           rol: Database['public']['Enums']['rol_usuario'] | null
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           creado_en?: string
@@ -216,10 +220,11 @@ export type Database = {
           error: string | null
           estado: Database['public']['Enums']['estado_publicacion']
           id: string
-          resumen: Json
+          resumen: NonNullable<Json>
           sha256: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           contenido?: string | null
@@ -229,7 +234,7 @@ export type Database = {
           error?: string | null
           estado?: Database['public']['Enums']['estado_publicacion']
           id?: string
-          resumen?: Json
+          resumen?: NonNullable<Json>
           sha256?: string | null
           version?: never
         }
@@ -242,7 +247,7 @@ export type Database = {
           error?: string | null
           estado?: Database['public']['Enums']['estado_publicacion']
           id?: string
-          resumen?: Json
+          resumen?: NonNullable<Json>
           sha256?: string | null
           version?: never
         }
@@ -265,6 +270,7 @@ export type Database = {
           nota: string | null
           punto_id: string
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           creado_en?: string
@@ -311,6 +317,7 @@ export type Database = {
           tiene_3d: boolean
           zona_id: string
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           creado_en?: string
@@ -353,6 +360,7 @@ export type Database = {
           idioma: Database['public']['Enums']['idioma']
           texto: string
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           actualizado_por?: string | null
@@ -383,17 +391,20 @@ export type Database = {
           contorno_id: string | null
           creado_en: string
           disponible: boolean
+          foto_id: string | null
           id: string
           ilustracion_id: string | null
           orden: number
           slug: string
           usa_camara: boolean
         }
+        ComputedFields: never
         Insert: {
           actualizado_en?: string
           contorno_id?: string | null
           creado_en?: string
           disponible?: boolean
+          foto_id?: string | null
           id?: string
           ilustracion_id?: string | null
           orden: number
@@ -405,6 +416,7 @@ export type Database = {
           contorno_id?: string | null
           creado_en?: string
           disponible?: boolean
+          foto_id?: string | null
           id?: string
           ilustracion_id?: string | null
           orden?: number
@@ -415,6 +427,13 @@ export type Database = {
           {
             foreignKeyName: 'zonas_contorno_id_fkey'
             columns: ['contorno_id']
+            isOneToOne: false
+            referencedRelation: 'medios'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'zonas_foto_id_fkey'
+            columns: ['foto_id']
             isOneToOne: false
             referencedRelation: 'medios'
             referencedColumns: ['id']
@@ -433,15 +452,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      es_admin: { Args: never; Returns: boolean }
+      es_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       es_archivo_de_medios_valido: {
         Args: { nombre: string }
         Returns: boolean
       }
       es_carpeta_de_medios: { Args: { nombre: string }; Returns: boolean }
-      es_personal: { Args: never; Returns: boolean }
+      es_personal: { Args: Record<PropertyKey, never>; Returns: boolean }
       instantanea_para_desplegar: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           contenido: string
           estado: Database['public']['Enums']['estado_publicacion']
@@ -457,7 +476,7 @@ export type Database = {
         }[]
       }
       rol_actual: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database['public']['Enums']['rol_usuario']
       }
     }

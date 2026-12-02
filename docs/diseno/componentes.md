@@ -50,13 +50,14 @@ Specs for the base components of Sprint 2 and the pieces the next sprints reuse.
 
 | State | Look | Number |
 |---|---|---|
-| Essential | Solid `point-essential` (red-600) disc | `surface`, style `marker` |
+| Essential | Solid `point-essential` (crimson-600) disc | `surface`, style `marker` |
 | Optional | `point-optional` (yellow-400) disc with a 2px dashed `ink` ring | `ink` |
-| Completed | `point-completed` (green-700) disc | white check icon |
+| Completed | `point-completed` (teal-700) disc | white check icon |
 | Next in route | Current state + 4px `yellow-200` halo, gentle pulse (none with reduced motion) | unchanged |
 | Unavailable | `opacity-unavailable` | unchanged; tooltip text explains |
+| Selected | Opaque fill; the white outline turns the disc's own color (`yellow-600` for optional) at `border-focus` width | unchanged |
 
-- Disc `marker` (36px), hit area `touch-min`, white 2px outline so it reads over the illustration, `shadow-raised`.
+- Disc `marker` (32px), hit area `touch-min`, white 2px outline so it reads over the illustration, `shadow-raised`. At rest only the fill uses `opacity-marker` (0.85) so the illustration shows slightly through it; number, check, border and outline stay opaque (AA).
 - Each marker is a button labelled "Punto 7, Nicho central, esencial, no visitado" (state in words).
 
 ## Santi bubble

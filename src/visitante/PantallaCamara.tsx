@@ -4,6 +4,7 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Boton } from '@/componentes/Boton'
 import { Santi } from '@/componentes/Santi/Santi'
 import { SantiBurbuja } from '@/componentes/SantiBurbuja'
+import { TextoEscrito } from '@/componentes/TextoEscrito'
 import { obtenerZona } from '@/datos/zonas'
 import { BarraVisitante } from '@/visitante/BarraVisitante'
 import {
@@ -24,6 +25,7 @@ type Estado = { tipo: 'cargando' } | { tipo: 'error' } | { tipo: 'listo'; paso: 
  */
 export function PantallaCamara() {
   const { t } = useTranslation()
+  const explicacion = t('camara.explicacion')
   const navegar = useNavigate()
   const [parametros] = useSearchParams()
   const slug = zonaDeBusqueda(parametros)
@@ -69,7 +71,9 @@ export function PantallaCamara() {
         etiquetaAccesible={t('navegacion.volverAZonas')}
       />
       <div className="pantalla__cuerpo pantalla__cuerpo--centrado">
-        <SantiBurbuja cola="abajo">{t('camara.explicacion')}</SantiBurbuja>
+        <SantiBurbuja cola="abajo">
+          <TextoEscrito key={explicacion} texto={explicacion} />
+        </SantiBurbuja>
         <Santi pose="phone" tamano="lg" />
         {estado.tipo === 'error' && (
           <div className="pantalla__estado" role="alert">

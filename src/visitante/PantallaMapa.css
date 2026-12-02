@@ -25,7 +25,6 @@
   flex: 1;
   min-height: 50dvh;
   overflow: hidden;
-  border-radius: var(--radius-xl);
   background: var(--surface-sunken);
   touch-action: none;
   user-select: none;
@@ -136,10 +135,10 @@
   text-align: center;
 }
 
+/* Leyenda compacta, en la barra superior entre «Zonas» e idioma: el punto arriba y su nombre debajo. */
 .mapa__leyenda {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -147,19 +146,41 @@
 
 .mapa__leyenda-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  min-width: 0;
   color: var(--ink-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.mapa__leyenda .marcador--muestra,
+.mapa__leyenda .marcador--muestra .marcador__disco {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* «Ver cómo era»: botón de icono en la esquina inferior derecha del mapa, como los de zoom. */
+.mapa__ver-como-era {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
 }
 
 .mapa__santi {
   display: flex;
-  align-items: center;
+  /* Arriba, a la altura de la burbuja (no centrado con el botón "Entendido" que puede ir debajo). */
+  align-items: flex-start;
   gap: var(--space-3);
 }
 
-.mapa__santi .santi {
+/* La cabeza mira hacia la burbuja (el dibujo original mira a la izquierda) y su margen transparente
+   (un 21 % del ancho a cada lado) no cuenta: la punta de la cola llega justo a Santi. */
+.mapa__santi .santi-animado {
   flex-shrink: 0;
+  scale: -1 1;
+  margin-inline: calc(var(--santi-sm) * -0.2);
 }
 
 .mapa__santi-mensaje {

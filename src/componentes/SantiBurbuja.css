@@ -43,7 +43,9 @@
 
 .santi-burbuja--cola-izquierda::after {
   top: 50%;
-  right: 100%;
+  /* La base entra un poco en la burbuja: el borde izquierdo es curvo (píldora) y, justo en 100 %, las
+     esquinas de la cola quedarían separadas de la curva. */
+  right: calc(100% - var(--space-1));
   translate: 0 -50%;
   border-right-color: var(--surface-sunken);
   border-left-width: 0;

@@ -2,7 +2,9 @@
    poco. Con prefers-reduced-motion, base.css quita la animación y todo aparece de una vez. */
 
 .bienvenida__entrada {
-  animation: bienvenida-entrar var(--duration-slow) var(--ease-standard) both;
+  /* `backwards`, no `both`: al terminar no queda un transform, que rompería el fondo `fixed` de la
+     barra de acciones (src/app/estilos.css). */
+  animation: bienvenida-entrar var(--duration-slow) var(--ease-standard) backwards;
 }
 
 .bienvenida__entrada--santi {
@@ -17,7 +19,10 @@
   animation-delay: calc(var(--duration-fast) * 2);
 }
 
-.bienvenida__entrada--4 {
+/* El botón entra por dentro de su barra: si se animara la barra, su fondo `fixed` (src/app/estilos.css)
+   se pintaría dentro de ella y se vería como una caja más clara. */
+.bienvenida .pantalla__acciones > * {
+  animation: bienvenida-entrar var(--duration-slow) var(--ease-standard) backwards;
   animation-delay: calc(var(--duration-fast) * 3);
 }
 

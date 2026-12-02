@@ -14,8 +14,15 @@
   cursor: pointer;
 }
 
-/* Disco con contorno blanco de 2px para leerse sobre la ilustración, y sombra flotante. */
+/* Disco con contorno blanco de 2px para leerse sobre la ilustración, y sombra flotante. Solo el
+   relleno es translúcido (opacity-marker, en ::before): el número, el check, el borde y el contorno
+   quedan opacos y el número sigue en AA sobre cualquier fondo. */
 .marcador__disco {
+  --relleno-marcador: transparent;
+  --color-marcador: var(--surface);
+
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: var(--marker);
@@ -25,19 +32,36 @@
   box-shadow: var(--shadow-raised);
 }
 
+.marcador__disco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--relleno-marcador);
+  opacity: var(--opacity-marker);
+}
+
 .marcador--esencial .marcador__disco {
-  background: var(--point-essential);
+  --relleno-marcador: var(--point-essential);
+  --color-marcador: var(--point-essential);
+
   color: var(--text-on-dark);
 }
 
 .marcador--opcional .marcador__disco {
+  --relleno-marcador: var(--point-optional);
+  /* yellow-600: el amarillo del disco se perdería sobre la fachada amarilla. */
+  --color-marcador: var(--yellow-600);
+
   border: var(--border-control) dashed var(--ink);
-  background: var(--point-optional);
   color: var(--ink);
 }
 
 .marcador--visitado .marcador__disco {
-  background: var(--point-completed);
+  --relleno-marcador: var(--point-completed);
+  --color-marcador: var(--point-completed);
+
   color: var(--text-on-dark);
 }
 
@@ -60,10 +84,15 @@
   }
 }
 
-/* Punto elegido: el contorno pasa de blanco a `ink`, sin depender solo del color de relleno. */
+/* Punto elegido: el contorno blanco pasa al color de su disco y se engrosa (no depende solo del
+   relleno: el disco se ve más grande y sin el aro blanco). El relleno queda opaco. */
 .marcador--seleccionado .marcador__disco {
-  outline-color: var(--ink);
+  outline-color: var(--color-marcador);
   outline-width: var(--border-focus);
+}
+
+.marcador--seleccionado .marcador__disco::before {
+  opacity: 1;
 }
 
 /* Muestra de la leyenda: disco del tamaño de un icono, sin posición. */

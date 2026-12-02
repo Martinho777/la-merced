@@ -14,6 +14,7 @@ import { listarPuntosGestor, type PuntoGestor } from '@/datos/gestor'
 import type { Rol } from '@/datos/sesion'
 import { crearPunto, type PuntoNuevo } from '@/datos/ubicaciones'
 import { CambiarMapa } from '@/gestor/CambiarMapa'
+import { FotosZonas } from '@/gestor/FotosZonas'
 import { EncabezadoSeccion } from '@/gestor/IntroSanti'
 import { marcarCambiosSinPublicar } from '@/gestor/publicacionPendiente'
 import { obtenerZonas } from '@/datos/zonas'
@@ -736,6 +737,8 @@ export function EditorUbicaciones({ rol }: { rol: Rol }) {
               </ul>
             )}
           </div>
+
+          {rol === 'admin' && <FotosZonas nombreZona={nombreZona} />}
         </>
       )}
     </section>

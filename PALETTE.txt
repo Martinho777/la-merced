@@ -1,0 +1,7 @@
+Reference palette used (sRGB hex):
+Green body #07D082
+Chest red #FD3C38
+Beak and feet yellow #FDC72E
+Eye white #FFFFFF
+Dark-brown pupils #35221F
+Dark-green brows #007041

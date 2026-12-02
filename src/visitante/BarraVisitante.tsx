@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { BarraSuperior } from '@/componentes/BarraSuperior'
@@ -12,13 +13,21 @@ type Props = {
   etiquetaAccesible?: string
   /** Oculta el botón de idioma (en /idioma, que ya es la pantalla de idioma). */
   sinIdioma?: boolean
+  /** Contenido compacto entre volver e idioma (ver BarraSuperior). */
+  centro?: ReactNode
 }
 
 /**
  * BarraSuperior de las pantallas del visitante, con la navegación ya conectada. El botón de idioma
  * lleva a /idioma y deja dicho a qué pantalla volver al terminar.
  */
-export function BarraVisitante({ volverA, etiqueta, etiquetaAccesible, sinIdioma = false }: Props) {
+export function BarraVisitante({
+  volverA,
+  etiqueta,
+  etiquetaAccesible,
+  sinIdioma = false,
+  centro,
+}: Props) {
   const { t } = useTranslation()
   const navegar = useNavigate()
   // Con la búsqueda: el mapa y la cámara necesitan ?zona= al volver de /idioma.
@@ -30,6 +39,7 @@ export function BarraVisitante({ volverA, etiqueta, etiquetaAccesible, sinIdioma
       etiqueta={volverA ? etiqueta : undefined}
       etiquetaAccesible={etiquetaAccesible}
       onVolver={volverA ? () => navegar(volverA) : undefined}
+      centro={centro}
       idioma={
         sinIdioma
           ? undefined

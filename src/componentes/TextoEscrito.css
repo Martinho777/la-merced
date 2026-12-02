@@ -1,0 +1,5 @@
+/* Texto a máquina (TextoEscrito.tsx): lo que falta por escribir ocupa su lugar, pero no se ve. */
+
+.texto-escrito__resto {
+  visibility: hidden;
+}

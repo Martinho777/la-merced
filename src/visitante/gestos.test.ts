@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  ACERCAMIENTO_INICIAL,
   acotar,
   alternarZoom,
   enfocarPunto,
@@ -27,22 +28,30 @@ describe('gestos del mapa', () => {
     expect(maxima).toBeCloseTo(cubrir * 3)
   })
 
-  it('la vista inicial llena el lienzo, centrada en la fachada', () => {
+  it('la vista inicial llena el lienzo un poco acercada, centrada en la fachada', () => {
     const vista = vistaInicial(lienzo)
-    expect(vista.escala).toBeCloseTo(cubrir)
-    expect(vista.y).toBeCloseTo(0)
-    const anchoEscena = 328 * cubrir
-    expect(vista.x).toBeCloseTo((328 - anchoEscena) / 2)
+    const escala = cubrir * ACERCAMIENTO_INICIAL
+    expect(vista.escala).toBeCloseTo(escala)
+    expect(vista.x).toBeCloseTo((328 - 328 * escala) / 2)
+    expect(vista.y).toBeCloseTo((480 - 164 * escala) / 2)
+  })
+
+  it('desde la vista inicial ya se puede mover arriba y abajo', () => {
+    const vista = vistaInicial(lienzo)
+    expect(mover(vista, lienzo, 0, 30).y).toBeGreaterThan(vista.y)
+    expect(mover(vista, lienzo, 0, -30).y).toBeLessThan(vista.y)
   })
 
   it('moverse no deja huecos: la fachada no se despega de los bordes', () => {
     const vista = vistaInicial(lienzo)
     const aLaDerecha = mover(vista, lienzo, 10000, 0)
     expect(aLaDerecha.x).toBe(0)
+    const escala = cubrir * ACERCAMIENTO_INICIAL
     const aLaIzquierda = mover(vista, lienzo, -10000, 0)
-    expect(aLaIzquierda.x).toBeCloseTo(328 - 328 * cubrir)
-    // En alto la escena cabe justo: no se mueve en vertical.
-    expect(mover(vista, lienzo, 0, 500).y).toBeCloseTo(0)
+    expect(aLaIzquierda.x).toBeCloseTo(328 - 328 * escala)
+    // En vertical tampoco: ni el borde de arriba ni el de abajo se despegan.
+    expect(mover(vista, lienzo, 0, 10000).y).toBeCloseTo(0)
+    expect(mover(vista, lienzo, 0, -10000).y).toBeCloseTo(480 - 164 * escala)
   })
 
   it('pellizcar deja quieto el punto entre los dedos', () => {

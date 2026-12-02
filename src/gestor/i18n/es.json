@@ -634,6 +634,30 @@
       "ilegible": "No se pudo leer la imagen. Prueba con otro archivo."
     }
   },
+  "fotosZonas": {
+    "titulo": "Fotos de las zonas",
+    "texto": "Son las fotos que ve el visitante al elegir zona (fachada principal, secundaria, interior). Cambiarlas no mueve ningún punto.",
+    "errorCarga": "No se pudieron cargar las zonas. Recarga la página para intentarlo de nuevo.",
+    "propia": "Con foto subida por el equipo.",
+    "deLaApp": "Con la foto que trae la app.",
+    "sinFoto": "Todavía sin foto: el visitante ve un recuadro vacío.",
+    "cambiar": "Cambiar foto",
+    "tituloFormulario": "Nueva foto de {{zona}}",
+    "ayuda": "Una foto apaisada (más ancha que alta) se ve mejor: la tarjeta la recorta. WebP, JPG o PNG.",
+    "archivo": "Foto",
+    "descripcion": "Descripción de la foto",
+    "descripcionAyuda": "Para quienes usan lector de pantalla. Por ejemplo: «Fachada principal de La Merced, vista desde la plaza».",
+    "subir": "Usar esta foto",
+    "cancelar": "Cancelar",
+    "subiendo": "Subiendo… {{porcentaje}} %",
+    "listo": "Listo: el visitante ya ve la foto nueva.",
+    "error": "No se pudo cambiar la foto: {{mensaje}}",
+    "problema": {
+      "formato": "Usa una foto WebP, JPG o PNG.",
+      "sinDescripcion": "Escribe una descripción de la foto.",
+      "ilegible": "No se pudo leer la foto. Prueba con otro archivo."
+    }
+  },
   "intro": {
     "abrir": "¿Cómo funciona?",
     "entendido": "Entendido",

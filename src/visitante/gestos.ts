@@ -14,6 +14,12 @@ export const PROPORCION = 2
 /** Cuánto más que "cubrir" se puede acercar. */
 const ACERCAMIENTO_MAXIMO = 3
 
+/**
+ * Cuánto más que "cubrir" empieza la vista: un poco más cerca, para que desde el inicio la fachada se
+ * pueda mover también arriba y abajo (con "cubrir" justo, el alto entra entero y no hay recorrido).
+ */
+export const ACERCAMIENTO_INICIAL = 1.25
+
 /** Cuánto más que "cubrir" acerca el zoom automático al tocar un punto. */
 const ACERCAMIENTO_PUNTO = 1.6
 
@@ -55,15 +61,16 @@ export function acotar(vista: Vista, lienzo: Lienzo): Vista {
   }
 }
 
-/** Vista inicial: la fachada llena el lienzo, centrada. */
+/** Vista inicial: la fachada llena el lienzo, un poco acercada (ACERCAMIENTO_INICIAL) y centrada. */
 export function vistaInicial(lienzo: Lienzo): Vista {
   const { cubrir } = escalas(lienzo)
   const base = tamanoBase(lienzo)
+  const escala = cubrir * ACERCAMIENTO_INICIAL
   return acotar(
     {
-      escala: cubrir,
-      x: (lienzo.ancho - base.ancho * cubrir) / 2,
-      y: (lienzo.alto - base.alto * cubrir) / 2,
+      escala,
+      x: (lienzo.ancho - base.ancho * escala) / 2,
+      y: (lienzo.alto - base.alto * escala) / 2,
     },
     lienzo,
   )

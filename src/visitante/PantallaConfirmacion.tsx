@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { Boton } from '@/componentes/Boton'
-import { Insignia } from '@/componentes/Insignia'
 import { SantiAnimado } from '@/componentes/Santi/SantiAnimado'
 import type { PuntoConFicha } from '@/datos/puntos'
 import { BarraVisitante } from '@/visitante/BarraVisitante'
@@ -43,9 +42,12 @@ function Confirmacion({ zona, punto }: { zona: string; punto: PuntoConFicha }) {
         etiquetaAccesible={t('navegacion.volverAlMapa')}
       />
       <div className="confirmacion__cuerpo">
-        <div className="confirmacion__encabezado">
-          <Insignia>{identificador}</Insignia>
-        </div>
+        {/* Título arriba, como en las demás pantallas. A la vista, la pregunta corta; el nombre del
+            punto, para lectores de pantalla. */}
+        <h1 className="pantalla__titulo texto-title-1">
+          {t('punto.confirmacion.pregunta')}
+          <span className="visualmente-oculto"> {t('punto.confirmacion.frase', { nombre })}</span>
+        </h1>
 
         <div className="confirmacion__escena">
           <div className="confirmacion__santi">
@@ -53,20 +55,11 @@ function Confirmacion({ zona, punto }: { zona: string; punto: PuntoConFicha }) {
           </div>
           <FotoReservada imagen={punto.foto} className="confirmacion__foto" />
         </div>
-
-        {/* Solo la confirmación corta a la vista; el nombre del punto, para lectores de pantalla. */}
-        <h1 className="confirmacion__titulo texto-title-1">
-          {t('punto.confirmacion.pregunta')}
-          <span className="visualmente-oculto"> {t('punto.confirmacion.frase', { nombre })}</span>
-        </h1>
       </div>
 
       <div className="pantalla__acciones">
         <Boton anchoCompleto onClick={() => navegar(rutaDePunto(zona, punto.slug))}>
           {t('punto.confirmacion.verDetalle')}
-        </Boton>
-        <Boton variante="fantasma" destructivo anchoCompleto onClick={() => navegar(rutaMapa)}>
-          {t('navegacion.volverAlMapa')}
         </Boton>
       </div>
     </div>

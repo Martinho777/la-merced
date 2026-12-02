@@ -7,7 +7,7 @@ Every pairing the UI is allowed to use, measured with the WCAG 2.2 formula in bo
 | Pairing | Used for | Light | High contrast |
 |---|---|---|---|
 | `ink` on `surface` | Body text | 17.75:1 ✅ AA · AAA | 21.00:1 ✅ AA · AAA |
-| `ink` on `surface-sunken` | Text on stucco areas, pressed cards and Santi bubble | 16.28:1 ✅ AA · AAA | 21.00:1 ✅ AA · AAA |
+| `ink` on `surface-sunken` | Text on stucco areas, pressed cards and Santi bubble | 16.23:1 ✅ AA · AAA | 21.00:1 ✅ AA · AAA |
 | `ink` on `yellow-50` | Text in pressed card (high contrast) | 16.59:1 ✅ AA · AAA | 19.44:1 ✅ AA · AAA |
 | `ink` on `yellow-400` | Primary button label | 12.11:1 ✅ AA · AAA | 14.33:1 ✅ AA · AAA |
 | `ink` on `green-400` | Text on Santi-green fills | 8.75:1 ✅ AA · AAA | 10.35:1 ✅ AA · AAA |
@@ -16,22 +16,22 @@ Every pairing the UI is allowed to use, measured with the WCAG 2.2 formula in bo
 | `ink` on `red-50` | Text in error banner | 15.70:1 ✅ AA · AAA | 18.58:1 ✅ AA · AAA |
 | `ink` on `green-50` | Text in success banner | 16.33:1 ✅ AA · AAA | 19.32:1 ✅ AA · AAA |
 | `ink-muted` on `surface` | Secondary text | 7.63:1 ✅ AA · AAA | 14.16:1 ✅ AA · AAA |
-| `ink-muted` on `surface-sunken` | Secondary text on stucco and pressed cards | 7.00:1 ✅ AA | 14.16:1 ✅ AA · AAA |
+| `ink-muted` on `surface-sunken` | Secondary text on stucco and pressed cards | 6.97:1 ✅ AA | 14.16:1 ✅ AA · AAA |
 | `ink-muted` on `yellow-50` | Secondary text in pressed card (high contrast) | 7.13:1 ✅ AA · AAA | 13.10:1 ✅ AA · AAA |
-| `yellow-800` on `surface` | Eyebrow label | 5.76:1 ✅ AA | 9.60:1 ✅ AA · AAA |
-| `yellow-800` on `yellow-50` | Brand badge | 5.38:1 ✅ AA | 8.89:1 ✅ AA · AAA |
-| `orange-700` on `surface` | Warning text and icons | 5.71:1 ✅ AA | 7.81:1 ✅ AA · AAA |
-| `orange-700` on `orange-50` | Warning text in warning banner | 5.16:1 ✅ AA | 7.06:1 ✅ AA · AAA |
+| `yellow-800` on `surface` | Eyebrow label | 6.56:1 ✅ AA | 9.60:1 ✅ AA · AAA |
+| `yellow-800` on `yellow-50` | Brand badge | 6.13:1 ✅ AA | 8.89:1 ✅ AA · AAA |
+| `orange-700` on `surface` | Warning text and icons | 6.55:1 ✅ AA | 7.81:1 ✅ AA · AAA |
+| `orange-700` on `orange-50` | Warning text in warning banner | 5.92:1 ✅ AA | 7.06:1 ✅ AA · AAA |
 | `ink` on `orange-50` | Text in warning banner | 16.03:1 ✅ AA · AAA | 18.97:1 ✅ AA · AAA |
-| `green-700` on `surface` | Success text | 5.37:1 ✅ AA | 8.11:1 ✅ AA · AAA |
-| `green-700` on `green-50` | Success badge | 4.94:1 ✅ AA | 7.47:1 ✅ AA · AAA |
-| `red-600` on `surface` | Error text | 5.52:1 ✅ AA | 7.55:1 ✅ AA · AAA |
+| `green-700` on `surface` | Success text | 6.56:1 ✅ AA | 8.11:1 ✅ AA · AAA |
+| `green-700` on `green-50` | Success badge | 6.04:1 ✅ AA | 7.47:1 ✅ AA · AAA |
+| `red-600` on `surface` | Error text | 6.55:1 ✅ AA | 7.55:1 ✅ AA · AAA |
 | `red-800` on `red-50` | Error text in error banner | 7.86:1 ✅ AA · AAA | 7.86:1 ✅ AA · AAA |
-| `sky-700` on `surface` | Links, info text | 5.43:1 ✅ AA | 8.70:1 ✅ AA · AAA |
-| `sky-700` on `sky-50` | Info text in info panel | 4.92:1 ✅ AA | 7.88:1 ✅ AA · AAA |
-| `surface` on `red-600` | Number in essential marker | 5.52:1 ✅ AA | 7.55:1 ✅ AA · AAA |
-| `surface` on `green-700` | Check in completed marker | 5.37:1 ✅ AA | 8.11:1 ✅ AA · AAA |
-| `surface` on `sky-700` | Text on dark info button | 5.43:1 ✅ AA | 8.70:1 ✅ AA · AAA |
+| `sky-700` on `surface` | Links, info text | 6.58:1 ✅ AA | 8.70:1 ✅ AA · AAA |
+| `sky-700` on `sky-50` | Info text in info panel | 5.96:1 ✅ AA | 7.88:1 ✅ AA · AAA |
+| `surface` on `crimson-600` | Number in essential marker | 5.95:1 ✅ AA | 8.31:1 ✅ AA · AAA |
+| `surface` on `teal-700` | Check in completed marker | 6.39:1 ✅ AA | 8.74:1 ✅ AA · AAA |
+| `surface` on `sky-700` | Text on dark info button | 6.58:1 ✅ AA | 8.70:1 ✅ AA · AAA |
 | `surface` on `ink` | Text on ink header/toast | 17.75:1 ✅ AA · AAA | 21.00:1 ✅ AA · AAA |
 | `ink` on `yellow-400` | Number in optional marker | 12.11:1 ✅ AA · AAA | 14.33:1 ✅ AA · AAA |
 
@@ -39,12 +39,46 @@ Every pairing the UI is allowed to use, measured with the WCAG 2.2 formula in bo
 
 | Pairing | Used for | Light | High contrast |
 |---|---|---|---|
-| `border-strong` on `surface` | Control borders, selected card border | 4.14:1 ✅ AA | 8.86:1 ✅ AA |
-| `border-strong` on `surface-sunken` | Input border on stucco, selected card while pressed | 3.80:1 ✅ AA | 8.86:1 ✅ AA |
+| `border-strong` on `surface` | Control borders, selected card border | 4.44:1 ✅ AA | 8.86:1 ✅ AA |
+| `border-strong` on `surface-sunken` | Input border on stucco, selected card while pressed | 4.06:1 ✅ AA | 8.86:1 ✅ AA |
 | `yellow-600` on `surface` | Primary button edge | 3.49:1 ✅ AA | 21.00:1 ✅ AA |
-| `ink-subtle` on `surface` | Inactive icons | 4.14:1 ✅ AA | 8.86:1 ✅ AA |
-| `focus` on `surface` | Focus ring | 5.43:1 ✅ AA | 21.00:1 ✅ AA |
-| `focus` on `yellow-400` | Focus ring around primary button | 3.71:1 ✅ AA | 14.33:1 ✅ AA |
+| `ink-subtle` on `surface` | Inactive icons | 4.44:1 ✅ AA | 8.86:1 ✅ AA |
+| `focus` on `surface` | Focus ring | 6.58:1 ✅ AA | 21.00:1 ✅ AA |
+| `focus` on `yellow-400` | Focus ring around primary button | 4.49:1 ✅ AA | 14.33:1 ✅ AA |
+
+## On the sky gradient (visitor screens, default)
+
+Visitor screens sit on a vertical gradient from `surface` (top) to `sky-200` (bottom). "Light" is measured on `sky-200`, the darker end, so it is the worst case. In high contrast the gradient is replaced by `surface`, so the values match `surface`.
+
+| Pairing | Used for | Light | High contrast |
+|---|---|---|---|
+| `ink` on `sky-200` | Titles and body text | 12.41:1 ✅ AA · AAA | 21.00:1 ✅ AA · AAA |
+| `ink-muted` on `sky-200` | Secondary text | 5.33:1 ✅ AA | 14.16:1 ✅ AA · AAA |
+| `yellow-800` on `sky-200` | Eyebrow label | 4.59:1 ✅ AA | 9.60:1 ✅ AA · AAA |
+| `orange-700` on `sky-200` | Warning text and icons | 4.58:1 ✅ AA | 7.81:1 ✅ AA · AAA |
+| `green-700` on `sky-200` | Success text | 4.59:1 ✅ AA | 8.11:1 ✅ AA · AAA |
+| `red-600` on `sky-200` | Error text | 4.58:1 ✅ AA | 7.55:1 ✅ AA · AAA |
+| `sky-700` on `sky-200` | Links, info text | 4.60:1 ✅ AA | 8.70:1 ✅ AA · AAA |
+| `border-strong` on `sky-200` | Control borders (non-text, 3:1) | 3.11:1 ✅ AA | 8.86:1 ✅ AA |
+| `focus` on `sky-200` | Focus ring (non-text, 3:1) | 4.60:1 ✅ AA | 21.00:1 ✅ AA |
+
+## On `parchment` (visitor screens, optional)
+
+With `data-fondo="papiro"` on `<html>`, visitor screens sit on a paper texture (used unmodified) whose mean tone is `parchment`. "Light" is measured on the **darkest area of the texture** (luminance 0.69), so it is the worst case; the rest of the paper scores higher. The text colors were darkened for this paper. In high contrast `parchment` is white and the texture is removed, so the values match `surface`.
+
+| Pairing | Used for | Light | High contrast |
+|---|---|---|---|
+| `ink` on `parchment` | Titles and body text | 12.51:1 ✅ AA · AAA | 21.00:1 ✅ AA · AAA |
+| `ink-muted` on `parchment` | Secondary text | 5.37:1 ✅ AA | 14.16:1 ✅ AA · AAA |
+| `yellow-800` on `parchment` | Eyebrow label | 4.62:1 ✅ AA | 9.60:1 ✅ AA · AAA |
+| `orange-700` on `parchment` | Warning text and icons | 4.62:1 ✅ AA | 7.81:1 ✅ AA · AAA |
+| `green-700` on `parchment` | Success text | 4.63:1 ✅ AA | 8.11:1 ✅ AA · AAA |
+| `red-600` on `parchment` | Error text | 4.62:1 ✅ AA | 7.55:1 ✅ AA · AAA |
+| `sky-700` on `parchment` | Links, info text | 4.64:1 ✅ AA | 8.70:1 ✅ AA · AAA |
+| `border-strong` on `parchment` | Control borders (non-text, 3:1) | 3.13:1 ✅ AA | 8.86:1 ✅ AA |
+| `focus` on `parchment` | Focus ring (non-text, 3:1) | 4.64:1 ✅ AA | 21.00:1 ✅ AA |
+
+A darker texture breaks these values: `scripts/preparar-papiro.mjs` refuses a paper whose darkest area is below 0.69.
 
 ## Banned pairings
 

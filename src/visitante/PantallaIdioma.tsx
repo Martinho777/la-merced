@@ -22,7 +22,7 @@ export function PantallaIdioma() {
   const idioma = idiomaActual()
 
   return (
-    <div className="pantalla">
+    <div className="pantalla pantalla--entrada">
       <BarraVisitante
         volverA={volverA ?? '/'}
         etiqueta={t('navegacion.atras')}

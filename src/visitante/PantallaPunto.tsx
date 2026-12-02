@@ -85,7 +85,7 @@ function Ficha({
             <h1 className="ficha__titulo texto-display">{punto.ficha?.titulo ?? identificador}</h1>
           </div>
           <SantiAnimado
-            pose="wave"
+            pose="fly-joy"
             tamano="md"
             className="ficha__santi"
             animacion={animacion}

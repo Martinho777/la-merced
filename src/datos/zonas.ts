@@ -8,7 +8,9 @@ type Idioma = Enums<'idioma'>
 export type ResumenZona = Pick<Tables<'zonas'>, 'slug' | 'orden' | 'disponible'> & {
   /** Cuántos puntos tiene la zona en la base. */
   totalPuntos: number
-  /** Ilustración de la zona para el selector, o null si todavía no tiene. */
+  /** Foto de la zona para el selector (la sube un admin), o null si todavía no tiene. */
+  foto: { url: string; textoAlternativo: Partial<Record<Idioma, string>> } | null
+  /** Ilustración de la zona (el mapa), o null si todavía no tiene. */
   ilustracion: { url: string; textoAlternativo: Partial<Record<Idioma, string>> } | null
 }
 
@@ -33,6 +35,7 @@ async function zonasDeLaBase(senal: AbortSignal): Promise<ResumenZona[]> {
     .select(
       `slug, orden, disponible,
        puntos(count),
+       foto:medios!zonas_foto_id_fkey(ruta, texto_alternativo),
        ilustracion:medios!zonas_ilustracion_id_fkey(ruta, texto_alternativo)`,
     )
     .order('orden', { ascending: true })
@@ -45,6 +48,12 @@ async function zonasDeLaBase(senal: AbortSignal): Promise<ResumenZona[]> {
     orden: zona.orden,
     disponible: zona.disponible,
     totalPuntos: zona.puntos[0]?.count ?? 0,
+    foto: zona.foto
+      ? {
+          url: urlPublica(zona.foto.ruta),
+          textoAlternativo: zona.foto.texto_alternativo as Partial<Record<Idioma, string>>,
+        }
+      : null,
     ilustracion: zona.ilustracion
       ? {
           url: urlPublica(zona.ilustracion.ruta),

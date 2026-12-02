@@ -91,3 +91,49 @@
   margin: 0;
   color: var(--error);
 }
+
+/* Entrada en cascada (como la bienvenida): el encabezado, cada tarjeta de opción y los botones
+   aparecen uno tras otro, subiendo un poco. Se activa con la clase `pantalla--entrada` en la raíz de
+   la pantalla (Idioma, Ruta, Zona). Los botones de abajo se animan por dentro de su barra: mover la
+   barra rompería su fondo `fixed` (src/app/estilos.css). `backwards`: al terminar no queda transform.
+   Con prefers-reduced-motion, base.css quita la animación y todo aparece de una vez. Las tarjetas se
+   pueden tocar desde el principio. */
+.pantalla--entrada .pantalla__encabezado,
+.pantalla--entrada .pantalla__cuerpo > .pantalla__titulo,
+.pantalla--entrada .grupo-opciones > label,
+.pantalla--entrada .pantalla__acciones > * {
+  --paso-entrada: calc(var(--duration-fast) / 2);
+
+  animation: pantalla-entrar var(--duration-slow) var(--ease-standard) backwards;
+}
+
+.pantalla--entrada .grupo-opciones > label:nth-of-type(1) {
+  animation-delay: var(--paso-entrada);
+}
+
+.pantalla--entrada .grupo-opciones > label:nth-of-type(2) {
+  animation-delay: calc(var(--paso-entrada) * 2);
+}
+
+.pantalla--entrada .grupo-opciones > label:nth-of-type(3) {
+  animation-delay: calc(var(--paso-entrada) * 3);
+}
+
+.pantalla--entrada .grupo-opciones > label:nth-of-type(n + 4) {
+  animation-delay: calc(var(--paso-entrada) * 4);
+}
+
+.pantalla--entrada .pantalla__acciones > :nth-child(1) {
+  animation-delay: calc(var(--paso-entrada) * 4);
+}
+
+.pantalla--entrada .pantalla__acciones > :nth-child(n + 2) {
+  animation-delay: calc(var(--paso-entrada) * 5);
+}
+
+@keyframes pantalla-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
