@@ -98,6 +98,8 @@ export function zonasDesdeInstantanea(instantanea: Instantanea): ResumenZona[] {
     orden: zona.orden,
     disponible: zona.disponible,
     totalPuntos: zona.totalPuntos,
+    // Las publicaciones anteriores a la foto de zona no la traen.
+    foto: zona.foto ? { url: zona.foto.url, textoAlternativo: zona.foto.textoAlternativo } : null,
     ilustracion: zona.ilustracion
       ? { url: zona.ilustracion.url, textoAlternativo: zona.ilustracion.textoAlternativo }
       : null,

@@ -23,6 +23,8 @@ export type FilaZonaPublica = {
   disponible: boolean
   usa_camara: boolean
   contorno: { ruta: string } | null
+  /** Opcional: los datos leídos antes de que existiera la foto de zona no la traen. */
+  foto?: { ruta: string; texto_alternativo: unknown } | null
   ilustracion: { ruta: string; texto_alternativo: unknown } | null
 }
 
@@ -85,6 +87,8 @@ export type ZonaPublicada = {
   usa_camara: boolean
   totalPuntos: number
   urlContorno: string | null
+  /** Opcional: las publicaciones anteriores a la foto de zona no la traen. */
+  foto?: { url: string; textoAlternativo: TextosPorIdioma } | null
   ilustracion: { url: string; textoAlternativo: TextosPorIdioma } | null
 }
 
@@ -251,6 +255,12 @@ export function construirInstantanea(
       usa_camara: zona.usa_camara,
       totalPuntos: puntos.filter((p) => p.zona === zona.slug).length,
       urlContorno: zona.contorno ? aUrl(zona.contorno.ruta) : null,
+      foto: zona.foto
+        ? {
+            url: aUrl(zona.foto.ruta),
+            textoAlternativo: textosPorIdioma(zona.foto.texto_alternativo),
+          }
+        : null,
       ilustracion: zona.ilustracion
         ? {
             url: aUrl(zona.ilustracion.ruta),
@@ -296,6 +306,7 @@ export function urlsDeMedios(instantanea: Instantanea): string[] {
   const urls = new Set<string>()
   for (const zona of instantanea.zonas) {
     if (zona.urlContorno) urls.add(zona.urlContorno)
+    if (zona.foto) urls.add(zona.foto.url)
     if (zona.ilustracion) urls.add(zona.ilustracion.url)
   }
   for (const punto of instantanea.puntos) {

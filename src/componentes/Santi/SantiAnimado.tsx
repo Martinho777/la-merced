@@ -1,6 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { HABLA, HABLA_O, type SantiPose } from '@/assets/santi'
+import {
+  HABLA,
+  HABLA_CABEZA,
+  HABLA_CABEZA_CERRADA,
+  HABLA_CABEZA_O,
+  HABLA_O,
+  type SantiPose,
+} from '@/assets/santi'
 import { Santi } from '@/componentes/Santi/Santi'
 import { INTERVALO_HABLA_MS, secuenciaHabla } from '@/componentes/Santi/habla'
 import type { TamanoSanti } from '@/componentes/Santi/tamanos'
@@ -8,11 +15,48 @@ import { cuadroDeNivel } from '@/componentes/Santi/voz'
 import { useMovimientoReducido } from '@/visitante/movimiento'
 import './SantiAnimado.css'
 
-export type AnimacionSanti = 'reposo' | 'saludo' | 'habla' | 'senalar' | 'celebracion'
+export type AnimacionSanti = 'reposo' | 'saludo' | 'habla' | 'senalar' | 'celebracion' | 'vuelo'
 
 /** Cuadros de habla del cuerpo entero: pico cerrado, tres aperturas y la "o". */
 const CUADROS_HABLA: readonly SantiPose[] = [...HABLA, HABLA_O]
-const POSE_CELEBRACION: SantiPose = 'celebrate'
+/** Los mismos cuadros para la cabeza sola (head-talk-0 es una sonrisa abierta: no se usa al hablar). */
+const CUADROS_HABLA_CABEZA: readonly SantiPose[] = [
+  HABLA_CABEZA_CERRADA,
+  ...HABLA_CABEZA.slice(1),
+  HABLA_CABEZA_O,
+]
+
+/**
+ * Con el teléfono solo hay pico cerrado y abierto: se reparten para que la secuencia de habla (índices
+ * cerrado, 1, 2, 3 y "o") alterne boca abierta y cerrada en lugar de quedarse abierta.
+ */
+const CUADROS_HABLA_TELEFONO: readonly SantiPose[] = [
+  'phone',
+  'phone',
+  'phone-talk',
+  'phone-talk',
+  'phone',
+]
+
+/** Cuadros de habla que van con una pose: los de la cabeza o del teléfono si la pose los tiene. */
+function cuadrosHablaDe(pose: SantiPose): readonly SantiPose[] {
+  if (pose.startsWith('head-')) return CUADROS_HABLA_CABEZA
+  if (pose === 'phone') return CUADROS_HABLA_TELEFONO
+  return CUADROS_HABLA
+}
+const POSE_CELEBRACION: SantiPose = 'hop'
+/** Aleteo en bucle: alas arriba, al medio, abajo y al medio otra vez. */
+const CUADROS_VUELO: readonly SantiPose[] = ['fly-joy', 'fly-joy-2', 'fly-joy-3', 'fly-joy-2']
+/** Cada cuánto cambia el ala (ms): un aleteo completo dura cuatro cuadros. */
+const INTERVALO_VUELO_MS = 100
+/** Espera antes de echar a volar (ms), para no mezclarse con la entrada de la pantalla. */
+const RETRASO_VUELO_MS = 300
+
+/** Espera a que todas las imágenes de Santi estén descargadas y decodificadas (nunca falla). */
+function cuadrosListos(contenedor: HTMLElement | null): Promise<unknown> {
+  const imagenes = [...(contenedor?.querySelectorAll('img') ?? [])]
+  return Promise.all(imagenes.map((imagen) => imagen.decode().catch(() => undefined)))
+}
 
 type Props = {
   /** Pose de reposo, la que se ve entre animaciones. */
@@ -22,8 +66,10 @@ type Props = {
   className?: string
   /** Habla al ritmo de un audio: nivel de 0 a 1 en cada cuadro (ver voz.ts). */
   nivelVoz?: () => number
-  /** Habla sin audio durante este tiempo (ms), con un patrón de boca; luego cierra el pico. */
+  /** Habla sin audio durante este tiempo (ms), con un patrón de boca; luego vuelve a su pose. */
   duracionHablaMs?: number
+  /** Cuánto se queda en su pose antes de empezar a hablar sin audio (ms). */
+  retrasoHablaMs?: number
   /** Animaciones que puede llegar a hacer: sus imágenes se cargan desde el inicio, sin parpadeo. */
   preparar?: readonly AnimacionSanti[]
   /** Fin de una animación de una sola vez (saludo, señalar, celebración). */
@@ -44,8 +90,9 @@ function token(elemento: Element, nombre: string): number {
 
 function posesDe(pose: SantiPose, animaciones: readonly AnimacionSanti[]): SantiPose[] {
   const poses = new Set<SantiPose>([pose])
-  if (animaciones.includes('habla')) CUADROS_HABLA.forEach((p) => poses.add(p))
+  if (animaciones.includes('habla')) cuadrosHablaDe(pose).forEach((p) => poses.add(p))
   if (animaciones.includes('celebracion')) poses.add(POSE_CELEBRACION)
+  if (animaciones.includes('vuelo')) CUADROS_VUELO.forEach((p) => poses.add(p))
   return [...poses]
 }
 
@@ -62,6 +109,7 @@ export function SantiAnimado({
   className,
   nivelVoz,
   duracionHablaMs,
+  retrasoHablaMs = 0,
   preparar = [],
   alTerminar,
 }: Props) {
@@ -109,6 +157,7 @@ export function SantiAnimado({
       return () => window.clearTimeout(espera)
     }
 
+    const cuadros = cuadrosHablaDe(pose)
     const paso = token(elemento, '--space-1')
     const contexto = gsap.context(() => {
       // Reposo: respira, un vaivén suave que sigue debajo de las demás animaciones.
@@ -134,6 +183,38 @@ export function SantiAnimado({
           .to(elemento, { rotation: 0, duration: 0.2, ease: 'sine.in' })
           .call(fin)
           .add(respirar())
+      } else if (animacion === 'vuelo') {
+        // Vuela en su lugar: aletea en bucle y flota arriba y abajo, más amplio que al respirar. Empieza
+        // cuando los tres cuadros ya están decodificados (si no, en la primera carga la imagen
+        // parpadea al primer cambio de ala) y después de la entrada de la pantalla.
+        let vigente = true
+        let intervalo = 0
+        let espera = 0
+        void cuadrosListos(raiz.current).then(() => {
+          if (!vigente) return
+          espera = window.setTimeout(() => {
+            // Se agrega al contexto para que se revierta junto con lo demás.
+            contexto.add(() =>
+              gsap.to(elemento, {
+                y: -paso * 2,
+                duration: 0.9,
+                ease: 'sine.inOut',
+                yoyo: true,
+                repeat: -1,
+              }),
+            )
+            let indice = 0
+            intervalo = window.setInterval(() => {
+              indice = (indice + 1) % CUADROS_VUELO.length
+              mostrar(CUADROS_VUELO[indice] ?? pose)
+            }, INTERVALO_VUELO_MS)
+          }, RETRASO_VUELO_MS)
+        })
+        return () => {
+          vigente = false
+          window.clearTimeout(espera)
+          window.clearInterval(intervalo)
+        }
       } else if (animacion === 'senalar') {
         mostrar(pose)
         gsap
@@ -155,23 +236,33 @@ export function SantiAnimado({
           let anterior = -1
           const actualizar = () => {
             const indice = cuadroDeNivel(voz.current?.() ?? 0)
-            if (indice !== anterior) mostrar(CUADROS_HABLA[indice] ?? pose)
+            if (indice !== anterior) mostrar(cuadros[indice] ?? pose)
             anterior = indice
           }
           gsap.ticker.add(actualizar)
           return () => gsap.ticker.remove(actualizar)
         }
-        // Sin audio: patrón de boca durante el tiempo indicado (o sin fin) y luego pico cerrado.
+        // Sin audio: patrón de boca durante el tiempo indicado (o sin fin) y luego vuelve a su pose.
         const secuencia = secuenciaHabla(duracionHablaMs ?? Number.POSITIVE_INFINITY)
         const sinFin = duracionHablaMs === undefined
         let indice = 0
-        const intervalo = window.setInterval(() => {
-          const cuadro = sinFin ? secuencia[indice % (secuencia.length - 1)] : secuencia[indice]
-          mostrar(CUADROS_HABLA[cuadro ?? 0] ?? pose)
-          indice += 1
-          if (!sinFin && indice >= secuencia.length) window.clearInterval(intervalo)
-        }, INTERVALO_HABLA_MS)
-        return () => window.clearInterval(intervalo)
+        let intervalo = 0
+        const empezar = window.setTimeout(() => {
+          intervalo = window.setInterval(() => {
+            if (!sinFin && indice >= secuencia.length) {
+              mostrar(pose)
+              window.clearInterval(intervalo)
+              return
+            }
+            const cuadro = sinFin ? secuencia[indice % (secuencia.length - 1)] : secuencia[indice]
+            mostrar(cuadros[cuadro ?? 0] ?? pose)
+            indice += 1
+          }, INTERVALO_HABLA_MS)
+        }, retrasoHablaMs)
+        return () => {
+          window.clearTimeout(empezar)
+          window.clearInterval(intervalo)
+        }
       } else {
         // Celebración: cambia de pose, salta, vuelve a su pose y luego el confeti.
         mostrar(POSE_CELEBRACION)
@@ -190,7 +281,7 @@ export function SantiAnimado({
     return () => contexto.revert()
     // `pose` y `poses` se leen al cambiar de animación; no reinician la que está en curso.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [animacion, reducido, duracionHablaMs])
+  }, [animacion, reducido, duracionHablaMs, retrasoHablaMs])
 
   return (
     <span

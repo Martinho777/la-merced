@@ -11,6 +11,41 @@
   padding: 0;
 }
 
+/* Fondo de las pantallas del visitante; el gestor sigue en blanco.
+   - Por defecto, cielo: degradado de blanco (surface, arriba) a celeste (sky-200, abajo).
+   - Opción papiro (lo pidió FUNPANCHOY): poner data-fondo="papiro" en <html> (index.html). La
+     textura sale de scripts/preparar-papiro.mjs.
+   Todos los textos pasan AA sobre ambos (docs/diseno/contraste.md). `fixed` hace que las barras fijas
+   (arriba y abajo) muestren el mismo trozo de fondo que tienen detrás, sin costuras. */
+:root {
+  --fondo-visitante: var(--surface) linear-gradient(var(--surface), var(--sky-200)) fixed;
+  --bg-visitante: var(--surface);
+}
+
+[data-fondo='papiro'] {
+  --fondo-visitante: var(--parchment) url('@/assets/fondos/papiro.webp') center top / cover fixed;
+  --bg-visitante: var(--parchment);
+}
+
+/* Alto contraste: fondo blanco liso con cualquiera de los dos. */
+[data-theme='contrast'] {
+  --fondo-visitante: var(--surface);
+  --bg-visitante: var(--surface);
+}
+
+body:has(.layout > .pantalla),
+.pantalla .barra-superior,
+.pantalla__acciones,
+.ficha__navegacion {
+  --bg: var(--bg-visitante);
+  background: var(--fondo-visitante);
+}
+
+/* Sobre el encabezado verde de la ficha la barra sigue transparente. */
+.ficha__encabezado .barra-superior {
+  background: transparent;
+}
+
 /* El gestor se usa también en computadora: más ancho que la columna del visitante (gestor-max más
    el margen de la pantalla a cada lado). En el teléfono se ve igual que antes. */
 .layout:has(> .gestor) {

@@ -20,22 +20,18 @@ type Estado = { tipo: 'cargando' } | { tipo: 'error' } | { tipo: 'listo'; zonas:
 type ClaveZona = `zonas.${keyof typeof es.zonas}`
 
 /**
- * Imagen de la zona: la ilustración de la base si existe; si no, la foto local de
- * src/assets/zonas/; si tampoco hay, una caja de reemplazo.
+ * Imagen de la zona, en este orden: la foto que subió un admin; la foto local de src/assets/zonas/;
+ * la ilustración de la base (el mapa); si no hay ninguna, una caja de reemplazo.
  */
 function ImagenZona({ zona, textoPendiente }: { zona: ResumenZona; textoPendiente: string }) {
   const idioma = idiomaActual()
   const fotoLocal = fotoLocalDeZona(zona.slug)
 
-  if (zona.ilustracion) {
+  if (zona.foto) {
+    // Decorativa, como la foto local: el título de la tarjeta ya nombra la zona.
     return (
       <span className="zona-imagen">
-        <img
-          src={zona.ilustracion.url}
-          alt={
-            zona.ilustracion.textoAlternativo[idioma] ?? zona.ilustracion.textoAlternativo.es ?? ''
-          }
-        />
+        <img className="zona-imagen__foto" src={zona.foto.url} alt="" decoding="async" />
       </span>
     )
   }
@@ -49,6 +45,19 @@ function ImagenZona({ zona, textoPendiente }: { zona: ResumenZona; textoPendient
           <source type="image/avif" srcSet={fotoLocal.avif} />
           <img className="zona-imagen__foto" src={fotoLocal.webp} alt="" decoding="async" />
         </picture>
+      </span>
+    )
+  }
+
+  if (zona.ilustracion) {
+    return (
+      <span className="zona-imagen">
+        <img
+          src={zona.ilustracion.url}
+          alt={
+            zona.ilustracion.textoAlternativo[idioma] ?? zona.ilustracion.textoAlternativo.es ?? ''
+          }
+        />
       </span>
     )
   }
@@ -101,7 +110,7 @@ export function PantallaZona() {
   }))
 
   return (
-    <div className="pantalla">
+    <div className="pantalla pantalla--entrada">
       <BarraVisitante
         volverA="/ruta"
         etiqueta={t('navegacion.ruta')}

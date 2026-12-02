@@ -15,14 +15,24 @@ describe('Santi animado', () => {
     const html = renderToStaticMarkup(
       <SantiAnimado pose="idle" animacion="reposo" preparar={['habla', 'celebracion']} />,
     )
+    expect(poses(html)).toEqual(['idle', 'talk-0', 'talk-1', 'talk-2', 'talk-3', 'talk-o', 'hop'])
+  })
+
+  it('al volar carga los tres cuadros del aleteo, sin repetir el del medio', () => {
+    const html = renderToStaticMarkup(<SantiAnimado pose="fly-joy" animacion="vuelo" />)
+    expect(poses(html)).toEqual(['fly-joy', 'fly-joy-2', 'fly-joy-3'])
+  })
+
+  it('la cabeza habla con los cuadros de la cabeza, no con los del cuerpo', () => {
+    const html = renderToStaticMarkup(
+      <SantiAnimado pose="head-smile" animacion="habla" duracionHablaMs={1500} />,
+    )
     expect(poses(html)).toEqual([
-      'idle',
-      'talk-0',
-      'talk-1',
-      'talk-2',
-      'talk-3',
-      'talk-o',
-      'celebrate',
+      'head-smile',
+      'head-talk-closed',
+      'head-talk-1',
+      'head-talk-2',
+      'head-talk-3',
     ])
   })
 

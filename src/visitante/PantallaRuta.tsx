@@ -23,7 +23,7 @@ export function PantallaRuta() {
   }
 
   return (
-    <div className="pantalla">
+    <div className="pantalla pantalla--entrada">
       <BarraVisitante
         volverA="/idioma"
         etiqueta={t('navegacion.idioma')}

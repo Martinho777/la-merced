@@ -15,7 +15,7 @@ const POSE: Record<SeccionIntro, SantiPose> = {
   faltantes: 'thinking',
   textos: 'phone',
   personas: 'wave',
-  publicar: 'excited',
+  publicar: 'hop',
 }
 
 /** Secciones donde se cambia algo que la copia de respaldo («Publicar») debe recoger. */

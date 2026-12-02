@@ -24,8 +24,10 @@ This README is the source of truth for the code theme. Token names here are the 
 
 | Role | Token | Notes |
 |---|---|---|
-| Background | `surface` (#FFFFFF) | Pure white base, chosen for a clean, bright feel. |
-| Stucco areas | `surface-sunken` (#F7F5EF) | Map backdrop, audio bar, inputs, grouped sections. |
+| Background | `surface` (#FFFFFF) | Pure white base, chosen for a clean, bright feel. Gestor and cards. |
+| Visitor background | `surface` → `sky-200` vertical gradient | Visitor app only (the gestor stays on `surface`). Almost white at the top, sky blue at the bottom: every text pair keeps AA on its darker end (see contraste.md). |
+| Visitor background, optional | `parchment` (#FCEAC9) + paper texture | Enabled with `data-fondo="papiro"` on `<html>`. Aged parchment requested by FUNPANCHOY, used unmodified. Text colors were darkened so every pair keeps AA on its darkest area (see contraste.md). |
+| Stucco areas | `surface-sunken` (#F2F5F9, cool off-white) | Map backdrop, audio bar, inputs, grouped sections. |
 | Text | `ink` (#151917) | Almost black, with a faint green warmth so it sits well next to the yellow; softer than pure black. |
 | Secondary text | `ink-muted` (#4F5552) | The only grey allowed for readable text. |
 | **Lead color** | `yellow-400` (#FCD13F) | La Merced's facade yellow: primary buttons, active states, progress. |
@@ -96,7 +98,7 @@ The full type scale (display, title-1, title-2, heading, body-lg, body, body-str
 
 Two kinds, never mixed on one element:
 - **3D edge** (playful): `shadow-button-*`, a solid 4px offset below buttons. On press, the button moves down 4px and the edge disappears.
-- **Soft shadow** (calm): `shadow-card` for cards, `shadow-raised` for floating items (bubble, map controls, toasts), `shadow-sheet` for bottom sheets.
+- **Soft shadow** (calm): `shadow-card` for cards, `shadow-raised` for floating items (bubble, map controls, toasts), `shadow-sheet` for bottom sheets. Soft shadows are tinted with `sky-900` (not ink) so they sit naturally on the sky gradient.
 
 The high-contrast theme removes soft shadows and turns edges black.
 

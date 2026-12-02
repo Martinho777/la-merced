@@ -5,7 +5,8 @@
   align-items: center;
   min-height: var(--header-h);
   padding: 0 var(--pad-screen-x);
-  background: var(--surface);
+  /* El fondo de la página: blanco en el gestor, tono del papel en el visitante. */
+  background: var(--bg);
 }
 
 .barra-superior--con-borde {
@@ -30,6 +31,30 @@
   flex-shrink: 0;
   width: var(--icon-md);
   height: var(--icon-md);
+}
+
+/* Con contenido al centro: tres columnas y las de los lados iguales, así el centro queda en el medio
+   exacto de la barra (aunque volver e idioma midan distinto) y nunca se encima con ellos. */
+.barra-superior--con-centro {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.barra-superior--con-centro .barra-superior__volver {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.barra-superior__centro {
+  display: flex;
+  grid-column: 2;
+  justify-content: center;
+  min-width: 0;
+}
+
+.barra-superior--con-centro .barra-superior__idioma {
+  grid-column: 3;
+  justify-self: end;
 }
 
 /* Botón de idioma: discreto, a la derecha, con área táctil de 48px. */

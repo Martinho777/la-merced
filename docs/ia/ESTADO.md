@@ -75,6 +75,11 @@
   contraseña temporal (sin correo: el correo de Supabase solo llega al equipo de Supabase), cambiar o quitar
   el rol y dar una contraseña temporal nueva. Al entrar con una temporal, el gestor pide elegir otra. Función
   `api/usuarios.ts`; falta `SUPABASE_SERVICE_ROLE_KEY` en Vercel (ver README, Despliegue).
+- Gestor, «Fotos de las zonas» (al final de Ubicación, solo admin; rama `feat/santi-paloma-papiro`): subir la
+  foto de cada zona para «Elige tu zona», aparte del mapa. Columna nueva `zonas.foto_id`
+  (`20261201000001_foto_de_zona.sql`), aplicada en `la-merced-dev` el 1 dic 2026 con el OK del equipo;
+  `tipos-db.ts` regenerado. Entra en la publicación (respaldo). La tarjeta usa: foto subida → foto local de
+  `src/assets/zonas/` → ilustración del mapa → recuadro vacío.
 - Gestor de fichas (`/gestor`, Sprint 3 · bloque 3): inicio de sesión con roles, lista
   de puntos por zona, ficha por idioma (es y en), estados borrador / revisión / aprobado según el rol, foto del
   detalle y fotos históricas con créditos, fuentes con nivel de confianza. Acceso desde la bienvenida.

@@ -3,41 +3,36 @@
 // (la prueba de este módulo falla si la lista y los archivos no coinciden).
 
 export const POSES = [
-  'celebrate',
-  'celebrate-fx',
   'encourage',
-  'excited',
-  'excited-fx',
-  'goodbye',
+  'fly-joy',
+  'fly-joy-2',
+  'fly-joy-3',
   'head-love',
   'head-sad',
   'head-smile',
-  'head-surprised',
   'head-talk-0',
   'head-talk-1',
   'head-talk-2',
   'head-talk-3',
   'head-talk-closed',
-  'head-talk-o',
   'head-wink',
+  'hop',
   'idle',
   'oops',
   'phone',
+  'phone-talk',
   'point',
   'reading',
-  'selfie',
   'shh',
   'sleep',
-  'sleep-fx',
   'talk-0',
   'talk-1',
   'talk-2',
   'talk-3',
   'talk-o',
   'thinking',
-  'thinking-fx',
   'wave',
-  'wave-large',
+  'wings-open',
 ] as const
 
 export type SantiPose = (typeof POSES)[number]
@@ -62,7 +57,8 @@ export const HABLA_CABEZA = [
   'head-talk-2',
   'head-talk-3',
 ] as const satisfies readonly SantiPose[]
-export const HABLA_CABEZA_O = 'head-talk-o' satisfies SantiPose
+/** Cuadro de la "o" de la cabeza: no hay uno propio, se usa la boca media abierta. */
+export const HABLA_CABEZA_O = 'head-talk-2' satisfies SantiPose
 /** Pico cerrado de la cabeza. */
 export const HABLA_CABEZA_CERRADA = 'head-talk-closed' satisfies SantiPose
 

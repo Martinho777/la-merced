@@ -64,7 +64,7 @@ export async function leerPublico(url: string, clave: string): Promise<DatosPubl
     publico
       .from('zonas')
       .select(
-        'slug, orden, disponible, usa_camara, contorno:medios!zonas_contorno_id_fkey(ruta), ilustracion:medios!zonas_ilustracion_id_fkey(ruta, texto_alternativo)',
+        'slug, orden, disponible, usa_camara, contorno:medios!zonas_contorno_id_fkey(ruta), foto:medios!zonas_foto_id_fkey(ruta, texto_alternativo), ilustracion:medios!zonas_ilustracion_id_fkey(ruta, texto_alternativo)',
       ),
     publico
       .from('puntos')
