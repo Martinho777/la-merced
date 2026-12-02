@@ -264,15 +264,16 @@ export function SantiAnimado({
           window.clearInterval(intervalo)
         }
       } else {
-        // Celebración: cambia de pose, salta, vuelve a su pose y luego el confeti.
+        // Celebración: cambia de pose y el confeti sale en ese mismo momento, salta, vuelve a su pose
+        // y termina cuando el confeti ya cayó (dura 1,2 s desde que sale).
         mostrar(POSE_CELEBRACION)
+        lanzarConfeti(confeti.current, paso)
         gsap
           .timeline()
           .to(elemento, { y: -paso * 5, duration: DURACION_SANTI * 0.5, ease: CURVA_SANTI })
           .to(elemento, { y: 0, duration: DURACION_SANTI, ease: 'bounce.out' })
           .call(() => mostrar(pose), [], '+=0.35')
-          .call(() => lanzarConfeti(confeti.current, paso))
-          .to({}, { duration: 1.4 })
+          .to({}, { duration: 0.3 })
           .call(fin)
           .add(respirar())
       }

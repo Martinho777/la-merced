@@ -286,25 +286,6 @@
   height: var(--icon-sm);
 }
 
-.ficha__completar {
-  display: flex;
-  justify-content: center;
-}
-
-.ficha__completado {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-min);
-  margin: 0;
-  color: var(--success);
-}
-
-.ficha__completado-icono {
-  width: var(--icon-md);
-  height: var(--icon-md);
-}
-
 /* Pie fijo con las tres acciones de la ruta. */
 .ficha__navegacion {
   position: sticky;
@@ -323,4 +304,10 @@
 
 .ficha__navegacion .ficha__volver {
   flex-grow: 1.5;
+}
+
+/* Al terminar la celebración, «Completado» se convierte en «Volver al mapa» con un fundido
+   (pantalla-aparecer, src/visitante/pantalla.css). */
+.ficha__navegacion .ficha__volver--nuevo {
+  animation: pantalla-aparecer var(--duration-slow) var(--ease-standard) backwards;
 }

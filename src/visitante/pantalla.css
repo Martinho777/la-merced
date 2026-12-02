@@ -123,6 +123,12 @@
   animation-delay: calc(var(--paso-entrada) * 4);
 }
 
+/* Los botones de abajo solo aparecen, sin subir: si se movieran, un clic cerca del borde durante la
+   entrada empezaría sobre el botón y terminaría fuera, y se perdería. */
+.pantalla--entrada .pantalla__acciones > * {
+  animation-name: pantalla-aparecer;
+}
+
 .pantalla--entrada .pantalla__acciones > :nth-child(1) {
   animation-delay: calc(var(--paso-entrada) * 4);
 }
@@ -135,5 +141,11 @@
   from {
     opacity: 0;
     transform: translateY(var(--space-4));
+  }
+}
+
+@keyframes pantalla-aparecer {
+  from {
+    opacity: 0;
   }
 }

@@ -141,6 +141,8 @@ export function PantallaZona() {
             disposicion="cuadricula"
             valor={zona}
             onCambiar={(slug) => puedeElegirse(zonas, slug) && setZona(slug)}
+            // Tocar la tarjeta de una zona disponible ya cuenta como «Continuar».
+            alTocar={(slug) => puedeElegirse(zonas, slug) && navegar(rutaConZona('/camara', slug))}
             opciones={opciones}
           />
         )}
