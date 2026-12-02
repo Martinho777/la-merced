@@ -13,6 +13,7 @@ import { BarraVisitante } from '@/visitante/BarraVisitante'
 import { rutaConZona } from '@/visitante/camara'
 import { FotoReservada } from '@/visitante/FotoReservada'
 import { numeroDeDetalle, rutaDePunto, vecinosEnRuta } from '@/visitante/mapa'
+import { useMovimientoReducido } from '@/visitante/movimiento'
 import { completarPunto, useCompletados } from '@/visitante/progreso'
 import { PuntoDeRecorrido } from '@/visitante/PuntoDeRecorrido'
 import { DatoSanti, FuentesFicha } from '@/visitante/SeccionesFicha'
@@ -24,6 +25,9 @@ type ClaveZona = `zonas.${keyof typeof es.zonas}`
 
 /** Lo que puede hacer Santi en la ficha: sus imágenes se cargan desde el inicio. */
 const PREPARAR: readonly AnimacionSanti[] = ['habla', 'celebracion']
+
+/** Cuánto se espera a que termine el desplazamiento hasta arriba antes de celebrar (ms). */
+const ESPERA_SUBIR_MS = 450
 
 /**
  * Ficha de un punto (/punto?zona=…&punto=…): encabezado, narración, textos, archivo y navegación por
@@ -64,7 +68,22 @@ function Ficha({
   // puede leer, false si no suena) y celebra al completar el punto; si no, reposa.
   const [voz, setVoz] = useState<VozNarracion | null | false>(false)
   const [celebrando, setCelebrando] = useState(false)
+  // Desde que se toca «Completar» hasta que termina la celebración: el botón dice «Completado» y
+  // después se convierte en «Volver al mapa».
+  const [completando, setCompletando] = useState(false)
+  const reducido = useMovimientoReducido()
   const animacion: AnimacionSanti = celebrando ? 'celebracion' : voz !== false ? 'habla' : 'reposo'
+
+  // «Completar» está siempre a la vista en el pie, por larga que sea la ficha. Al tocarlo sube hasta
+  // arriba para que se vea la celebración de Santi en el encabezado, y luego celebra.
+  function completar() {
+    completarPunto(zona, punto.slug)
+    setCompletando(true)
+    const lejos = window.scrollY > 0
+    window.scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' })
+    if (lejos && !reducido) window.setTimeout(() => setCelebrando(true), ESPERA_SUBIR_MS)
+    else setCelebrando(true)
+  }
 
   // Anterior y Siguiente reemplazan la entrada del historial: "atrás" no recorre punto por punto.
   const irA = (vecino: PuntoConFicha) => navegar(rutaDePunto(zona, vecino.slug), { replace: true })
@@ -91,7 +110,10 @@ function Ficha({
             animacion={animacion}
             preparar={PREPARAR}
             nivelVoz={voz ? voz.nivel : undefined}
-            alTerminar={() => setCelebrando(false)}
+            alTerminar={() => {
+              setCelebrando(false)
+              setCompletando(false)
+            }}
           />
         </div>
       </header>
@@ -147,35 +169,35 @@ function Ficha({
 
         <FuentesFicha fuentes={punto.fuentes} />
 
-        <div className="ficha__completar">
-          {completado ? (
-            <p className="ficha__completado texto-body-strong" role="status">
-              <Check className="ficha__completado-icono" aria-hidden="true" />
-              {t('punto.completado')}
-            </p>
-          ) : (
-            <Boton
-              variante="secundario"
-              tamano="sm"
-              icono={Check}
-              onClick={() => {
-                completarPunto(zona, punto.slug)
-                setCelebrando(true)
-              }}
-            >
-              {t('punto.marcarCompletado')}
-            </Boton>
-          )}
-        </div>
+        {/* Sin aviso visible (el pie ya lo muestra); los lectores de pantalla oyen «Completado». */}
+        <p className="visualmente-oculto" role="status">
+          {completado ? t('punto.completado') : ''}
+        </p>
       </main>
 
       <nav className="ficha__navegacion" aria-label={t('punto.navegacion')}>
         <Boton variante="secundario" disabled={!anterior} onClick={() => anterior && irA(anterior)}>
           {t('punto.anterior')}
         </Boton>
-        <Boton className="ficha__volver" onClick={() => navegar(rutaMapa)}>
-          {t('navegacion.volverAlMapa')}
-        </Boton>
+        {/* Acción principal del pie: «Completar» mientras falta; «Completado» durante la celebración;
+            después, «Volver al mapa». `key` hace que cada cambio entre con un fundido. */}
+        {!completado ? (
+          <Boton key="completar" className="ficha__volver" icono={Check} onClick={completar}>
+            {t('punto.completar')}
+          </Boton>
+        ) : completando ? (
+          <Boton key="completado" className="ficha__volver" icono={Check} aria-disabled>
+            {t('punto.completado')}
+          </Boton>
+        ) : (
+          <Boton
+            key="volver"
+            className="ficha__volver ficha__volver--nuevo"
+            onClick={() => navegar(rutaMapa)}
+          >
+            {t('navegacion.volverAlMapa')}
+          </Boton>
+        )}
         <Boton
           variante="secundario"
           disabled={!siguiente}

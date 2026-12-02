@@ -20,10 +20,17 @@
 }
 
 /* El botón entra por dentro de su barra: si se animara la barra, su fondo `fixed` (src/app/estilos.css)
-   se pintaría dentro de ella y se vería como una caja más clara. */
+   se pintaría dentro de ella y se vería como una caja más clara. Solo aparece (sin subir): si se moviera,
+   un clic cerca del borde durante la entrada empezaría sobre el botón y terminaría fuera, y se perdería. */
 .bienvenida .pantalla__acciones > * {
-  animation: bienvenida-entrar var(--duration-slow) var(--ease-standard) backwards;
+  animation: bienvenida-aparecer var(--duration-slow) var(--ease-standard) backwards;
   animation-delay: calc(var(--duration-fast) * 3);
+}
+
+@keyframes bienvenida-aparecer {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes bienvenida-entrar {

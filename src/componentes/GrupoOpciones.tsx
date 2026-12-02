@@ -14,6 +14,12 @@ type Props<T extends string> = {
   onCambiar: (valor: T) => void
   /** `lista`: una columna. `cuadricula`: dos columnas; las opciones destacadas ocupan las dos. */
   disposicion?: 'lista' | 'cuadricula'
+  /**
+   * Al tocar o hacer clic en una tarjeta disponible (p. ej. para seguir de una vez). No se llama con
+   * el teclado: las flechas mueven la selección entre radios y el navegador emite un clic en cada
+   * paso; quien usa teclado sigue con el botón de la pantalla.
+   */
+  alTocar?: (valor: T) => void
 }
 
 /**
@@ -28,6 +34,7 @@ export function GrupoOpciones<T extends string>({
   valor,
   onCambiar,
   disposicion = 'lista',
+  alTocar,
 }: Props<T>) {
   return (
     <fieldset className={`grupo-opciones grupo-opciones--${disposicion}`}>
@@ -47,7 +54,17 @@ export function GrupoOpciones<T extends string>({
           .join(' ')
 
         return (
-          <label key={opcion.valor} className={clases}>
+          <label
+            key={opcion.valor}
+            className={clases}
+            onClick={(evento) => {
+              // Solo un clic de puntero sobre la tarjeta: `detail` es 0 en los clics del teclado y el
+              // clic que el navegador reenvía al radio llega con el input como destino.
+              if (!alTocar || !seleccionable || evento.detail === 0) return
+              if (evento.target instanceof HTMLInputElement) return
+              alTocar(opcion.valor)
+            }}
+          >
             <input
               type="radio"
               className="visualmente-oculto"

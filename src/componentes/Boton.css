@@ -83,6 +83,15 @@
   text-decoration: underline;
 }
 
+/* Área de clic fija: al presionar, el botón baja 4px. Sin esto, un clic cerca del borde de arriba
+   empieza sobre el botón y termina fuera (el botón ya bajó), y el navegador no cuenta el clic. Esta
+   extensión invisible de 4px hacia arriba mantiene el área donde estaba. */
+.boton:is(.boton--primario, .boton--acento, .boton--secundario)::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--space-1) * -1) 0 0;
+}
+
 /* Presionado: baja 4px y pierde el borde 3D. `data-presionado` lo fuerza en /estilos. */
 .boton:is(.boton--primario, .boton--acento, .boton--secundario):is(
     :active:not(:disabled, [aria-disabled='true']),
