@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { Boton } from '@/componentes/Boton'
@@ -8,6 +8,7 @@ import { BarraVisitante } from '@/visitante/BarraVisitante'
 import { rutaConZona } from '@/visitante/camara'
 import { FotoReservada } from '@/visitante/FotoReservada'
 import { numeroDeDetalle, rutaDePunto } from '@/visitante/mapa'
+import { elegirPoseSenalar, type PoseSenalar } from '@/visitante/poseSenalar'
 import { PuntoDeRecorrido } from '@/visitante/PuntoDeRecorrido'
 import { recordarPuntoAbierto } from '@/visitante/sesionMapa'
 import '@/visitante/pantalla.css'
@@ -25,7 +26,15 @@ export function PantallaConfirmacion() {
   )
 }
 
+/** La pose de señalar que se vio la última vez (en memoria): la siguiente confirmación elige otra. */
+let ultimaPoseSenalar: PoseSenalar | null = null
+
 function Confirmacion({ zona, punto }: { zona: string; punto: PuntoConFicha }) {
+  // Una variación de «señalar» al azar por visita, sin repetir la anterior.
+  const [poseSenalar] = useState(() => elegirPoseSenalar(ultimaPoseSenalar))
+  useEffect(() => {
+    ultimaPoseSenalar = poseSenalar
+  }, [poseSenalar])
   const { t } = useTranslation()
   const navegar = useNavigate()
   const rutaMapa = rutaConZona('/mapa', zona)
@@ -51,7 +60,7 @@ function Confirmacion({ zona, punto }: { zona: string; punto: PuntoConFicha }) {
 
         <div className="confirmacion__escena">
           <div className="confirmacion__santi">
-            <SantiAnimado pose="point" tamano="lg" animacion="senalar" />
+            <SantiAnimado pose={poseSenalar} tamano="lg" animacion="senalar" />
           </div>
           <FotoReservada imagen={punto.foto} className="confirmacion__foto" />
         </div>
