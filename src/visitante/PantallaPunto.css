@@ -2,11 +2,23 @@
 
 /* Espacio de una fotografía: sin imagen conserva dimensiones, borde y fondo, y queda vacío. */
 .foto-reservada {
+  position: relative;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   background: var(--surface-sunken);
 }
 
+/* Icono de espacio reservado: queda debajo de la foto y solo se ve si no hay o si falla. */
+.foto-reservada__icono {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--ink-subtle);
+}
+
 .foto-reservada__imagen {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -75,8 +87,9 @@
   position: relative;
   padding-bottom: var(--space-6);
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  /* Azul del cielo (contraste.md: surface sobre sky-700). */
-  background: var(--sky-700);
+  /* Azul del cielo, más profundo arriba (contraste.md: surface sobre sky-700; sobre sky-900, más
+     oscuro, el contraste es aún mayor). */
+  background: var(--sky-700) linear-gradient(var(--sky-900), var(--sky-700));
   color: var(--text-on-dark);
 }
 

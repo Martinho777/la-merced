@@ -38,10 +38,23 @@ const CUADROS_HABLA_TELEFONO: readonly SantiPose[] = [
   'phone',
 ]
 
-/** Cuadros de habla que van con una pose: los de la cabeza o del teléfono si la pose los tiene. */
+/**
+ * Volando de alegría (la pose de la ficha): habla sin cambiar de cuerpo. fly-joy ya tiene el pico muy
+ * abierto, así que es la apertura mayor; la media hace también de "o".
+ */
+const CUADROS_HABLA_VUELO: readonly SantiPose[] = [
+  'fly-joy-talk-closed',
+  'fly-joy-talk-mid',
+  'fly-joy-talk-mid',
+  'fly-joy',
+  'fly-joy-talk-mid',
+]
+
+/** Cuadros de habla que van con una pose: los de la cabeza, el teléfono o el vuelo si la pose los tiene. */
 function cuadrosHablaDe(pose: SantiPose): readonly SantiPose[] {
   if (pose.startsWith('head-')) return CUADROS_HABLA_CABEZA
   if (pose === 'phone') return CUADROS_HABLA_TELEFONO
+  if (pose === 'fly-joy') return CUADROS_HABLA_VUELO
   return CUADROS_HABLA
 }
 const POSE_CELEBRACION: SantiPose = 'hop'
