@@ -71,9 +71,12 @@ describe('barra de audio', () => {
 })
 
 describe('espacio de fotografía', () => {
-  it('sin imagen queda vacío, sin <img> rota', () => {
+  it('sin imagen muestra solo el icono decorativo, sin <img> rota', () => {
     const vacia = renderToStaticMarkup(<FotoReservada imagen={null} className="marco" />)
-    expect(vacia).toBe('<div class="foto-reservada marco"></div>')
+    expect(vacia).toContain('class="foto-reservada marco"')
+    expect(vacia).toContain('foto-reservada__icono')
+    expect(vacia).toContain('aria-hidden="true"')
+    expect(vacia).not.toContain('<img')
     expect(
       renderToStaticMarkup(
         <FotoReservada imagen={{ url: null, textoAlternativo: '' }} className="marco" />,

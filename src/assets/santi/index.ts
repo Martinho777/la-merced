@@ -7,6 +7,8 @@ export const POSES = [
   'fly-joy',
   'fly-joy-2',
   'fly-joy-3',
+  'fly-joy-talk-closed',
+  'fly-joy-talk-mid',
   'head-love',
   'head-sad',
   'head-smile',

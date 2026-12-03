@@ -9,6 +9,37 @@
   background: var(--surface-sunken);
 }
 
+/* «Audio próximamente»: una franja gris recorre el fondo, detrás del contenido, como un espacio que
+   todavía no está disponible. base.css la detiene con prefers-reduced-motion. */
+.barra-audio--proximamente {
+  position: relative;
+  isolation: isolate;
+}
+
+/* La franja es ink-subtle (gris neutro) muy tenue: oscurece el fondo apenas, el texto sigue en AA. */
+.barra-audio--proximamente::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 25%, var(--ink-subtle) 50%, transparent 75%) 0 0 /
+    250% 100%;
+  content: '';
+  opacity: calc(var(--opacity-unavailable) / 2.5);
+  pointer-events: none;
+  animation: barra-audio-brillo calc(var(--duration-spinner) * 2.5) linear infinite;
+}
+
+@keyframes barra-audio-brillo {
+  from {
+    background-position: 130% 0;
+  }
+
+  to {
+    background-position: -30% 0;
+  }
+}
+
 .barra-audio__fila {
   display: flex;
   align-items: center;

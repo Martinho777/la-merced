@@ -48,7 +48,10 @@ export function BarraAudio({ audio, transcripcion, alCambiarVoz }: Props) {
   }
 
   return (
-    <section className="barra-audio" aria-label={t('punto.audio.titulo')}>
+    <section
+      className={`barra-audio${audio === null ? ' barra-audio--proximamente' : ''}`}
+      aria-label={t('punto.audio.titulo')}
+    >
       <div className="barra-audio__fila">
         <button
           type="button"

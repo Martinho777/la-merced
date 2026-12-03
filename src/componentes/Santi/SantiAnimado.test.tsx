@@ -36,6 +36,13 @@ describe('Santi animado', () => {
     ])
   })
 
+  it('volando habla con el pico del vuelo, sin pasar al cuerpo de pie', () => {
+    const html = renderToStaticMarkup(
+      <SantiAnimado pose="fly-joy" animacion="reposo" preparar={['habla', 'celebracion']} />,
+    )
+    expect(poses(html)).toEqual(['fly-joy', 'fly-joy-talk-closed', 'fly-joy-talk-mid', 'hop'])
+  })
+
   it('es decorativo: imágenes sin texto alternativo y confeti oculto a lectores de pantalla', () => {
     const html = renderToStaticMarkup(<SantiAnimado pose="wave" animacion="celebracion" />)
     expect(html.match(/alt=""/g)?.length).toBe(poses(html).length)
